@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Truck, ShieldCheck, Headphones, CreditCard } from 'lucide-react';
+import { Sparkles, ShieldCheck, Headphones, Activity } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { gsap } from '@/animations/gsap';
 import { useGSAP } from '@gsap/react';
@@ -7,10 +7,10 @@ import { Container } from '@/components/ui/Container';
 import { trustData } from '@/data';
 
 const iconMap: Record<string, React.ElementType> = {
-  truck: Truck,
+  sparkles: Sparkles,
   'shield-check': ShieldCheck,
   headphones: Headphones,
-  'credit-card': CreditCard,
+  activity: Activity,
 };
 
 export function TrustBarSection() {

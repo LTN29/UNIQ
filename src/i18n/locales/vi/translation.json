@@ -9,7 +9,11 @@
     "support": "Hỗ trợ",
     "explore": "Khám phá",
     "warranty": "Bảo hành",
-    "uniq": "UNIQ"
+    "uniq": "UNIQ",
+    "primaryLabel": "Điều hướng chính",
+    "homeLabel": "Trang chủ UNIQ",
+    "menuOpen": "Mở menu điều hướng",
+    "menuClose": "Đóng menu điều hướng"
   },
   "hero": {
     "subtitle": "UNIQ // MODERN LIVING",
@@ -26,10 +30,10 @@
     "text": "Chúng tôi tin rằng thiết bị tốt nhất là thiết bị bạn không cần phải bận tâm. Tối giản trong thiết kế, tối ưu trong hiệu năng, UNIQ mang lại không gian tĩnh lặng và sự thảnh thơi cho những người bạn yêu thương."
   },
   "trust": {
-    "shipping": "Giao hàng toàn quốc",
+    "design": "Thiết kế tinh tế",
     "warranty": "Bảo hành điện tử",
     "support": "Hỗ trợ trực tuyến",
-    "payment": "Thanh toán linh hoạt"
+    "performance": "Hiệu năng tối ưu"
   },
   "eco": {
     "vacuum": {
@@ -110,6 +114,14 @@
   },
   "footer": {
     "desc": "Tiên phong công nghệ cho cuộc sống hiện đại.",
+    "legalTitle": "Thông tin pháp lý",
+    "legalDisclosure": "UNIQ là website giới thiệu thương hiệu và sản phẩm. Website không tiếp nhận đơn đặt hàng và không thực hiện giao dịch mua bán trực tuyến. Việc mua hàng, thanh toán, giao hàng, đổi trả và các giao dịch thương mại được thực hiện tại SIMI.vn.",
+    "simiLink": "SIMI.vn",
+    "siteOperator": "Đơn vị quản lý website",
+    "taxCode": "Mã số thuế",
+    "address": "Địa chỉ",
+    "hotline": "Hotline",
+    "email": "Email",
     "products": "Sản phẩm",
     "support": "Hỗ trợ",
     "company": "Công ty",

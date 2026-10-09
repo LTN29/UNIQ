@@ -2,10 +2,10 @@ import { siteConfig } from '@/config/site';
 import { IMAGES } from '@/constants/images';
 
 export const trustData = [
-  { id: '1', title: 'trust.shipping', icon: 'truck' },
+  { id: '1', title: 'trust.design', icon: 'sparkles' },
   { id: '2', title: 'trust.warranty', icon: 'shield-check' },
   { id: '3', title: 'trust.support', icon: 'headphones' },
-  { id: '4', title: 'trust.payment', icon: 'credit-card' },
+  { id: '4', title: 'trust.performance', icon: 'activity' },
 ];
 
 export const productEcosystemData = [

@@ -1,9 +1,12 @@
+import { Fragment } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Container } from '@/components/ui/Container';
 import { footerNavigation } from '@/config/navigation';
+import { siteConfig } from '@/config/site';
 export function SiteFooter() {
   const { t } = useTranslation();
+  const legalDisclosureParts = t('footer.legalDisclosure').split('SIMI.vn');
 
   return (
     <footer className="bg-graphite text-silver py-20 border-t border-silver/10">
@@ -48,14 +51,36 @@ export function SiteFooter() {
           ))}
         </div>
 
+        <section className="mt-12 border-t border-silver/10 pt-8" aria-labelledby="footer-legal-title">
+          <h2 id="footer-legal-title" className="text-pure-white text-sm font-semibold mb-3">
+            {t('footer.legalTitle')}
+          </h2>
+          <p className="max-w-5xl text-sm leading-relaxed text-silver/70">
+            {legalDisclosureParts.map((part, index) => (
+              <Fragment key={index}>
+                {part}
+                {index < legalDisclosureParts.length - 1 && (
+                  <a href={siteConfig.simiUrl} target="_blank" rel="noopener noreferrer" className="text-pure-white underline underline-offset-2">
+                    {t('footer.simiLink')}
+                  </a>
+                )}
+              </Fragment>
+            ))}
+          </p>
+          <div className="mt-4 flex flex-col gap-2 text-xs text-silver/60 md:flex-row md:flex-wrap md:gap-x-6">
+            <span>{t('footer.siteOperator')}: {siteConfig.legalEntity.name}</span>
+            <span>{t('footer.taxCode')}: {siteConfig.legalEntity.taxId}</span>
+            {siteConfig.legalEntity.address && <span>{t('footer.address')}: {siteConfig.legalEntity.address}</span>}
+            {siteConfig.legalEntity.hotline && <span>{t('footer.hotline')}: {siteConfig.legalEntity.hotline}</span>}
+            {siteConfig.legalEntity.email && <span>{t('footer.email')}: {siteConfig.legalEntity.email}</span>}
+          </div>
+        </section>
+
         <div className="pt-8 border-t border-silver/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-silver/50">
           <p>{t('footer.copyright')}</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-pure-white transition-colors">
+            <a href={siteConfig.privacyPolicyUrl} target="_blank" rel="noopener noreferrer" className="hover:text-pure-white transition-colors">
               {t('footer.privacy')}
-            </a>
-            <a href="#" className="hover:text-pure-white transition-colors">
-              {t('footer.terms')}
             </a>
           </div>
         </div>

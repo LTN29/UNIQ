@@ -84,13 +84,13 @@ export function SiteHeader() {
     >
       <Container
         as="nav"
-        aria-label="Điều hướng chính"
+        aria-label={t('nav.primaryLabel')}
         className="flex items-center justify-between gap-6"
       >
         <a
           href="#top"
           className="flex items-center gap-2 relative z-50 transition-transform hover:scale-105"
-          aria-label="Trang chủ UNIQ"
+          aria-label={t('nav.homeLabel')}
         >
           <img src={IMAGES.logo} alt="UNIQ Logo" className="h-8 md:h-10 w-auto" />
         </a>
@@ -135,7 +135,7 @@ export function SiteHeader() {
             className="inline-flex size-10 items-center justify-center rounded-md text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
-            aria-label={isMobileMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
+            aria-label={t(isMobileMenuOpen ? 'nav.menuClose' : 'nav.menuOpen')}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>

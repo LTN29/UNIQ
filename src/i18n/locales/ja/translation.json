@@ -9,7 +9,11 @@
     "support": "サポート",
     "explore": "探索する",
     "warranty": "保証",
-    "uniq": "UNIQ"
+    "uniq": "UNIQ",
+    "primaryLabel": "メインナビゲーション",
+    "homeLabel": "UNIQホーム",
+    "menuOpen": "ナビゲーションメニューを開く",
+    "menuClose": "ナビゲーションメニューを閉じる"
   },
   "hero": {
     "subtitle": "UNIQ // モダンリビング",
@@ -26,10 +30,10 @@
     "text": "最高の家電とは、心配する必要のないものだと私たちは信じています。ミニマリストなデザイン、最適なパフォーマンスで、UNIQはあなたの愛する人々に静かな空間と安心をもたらします。"
   },
   "trust": {
-    "shipping": "全国配送",
-    "warranty": "電子保証",
+    "design": "洗練されたデザイン",
+    "warranty": "正規保証",
     "support": "オンラインサポート",
-    "payment": "柔軟な支払い"
+    "performance": "日常に適した性能"
   },
   "eco": {
     "vacuum": {
@@ -111,6 +115,14 @@
   },
   "footer": {
     "desc": "現代生活のための先駆的なテクノロジー。",
+    "legalTitle": "法的情報",
+    "legalDisclosure": "UNIQはブランドと製品を紹介するウェブサイトです。当サイトでは注文を受け付けず、オンラインでの売買も行っていません。購入、支払い、配送、返品などの商取引はすべてSIMI.vnで行われます。",
+    "simiLink": "SIMI.vn",
+    "siteOperator": "ウェブサイト運営者",
+    "taxCode": "税番号",
+    "address": "住所",
+    "hotline": "電話",
+    "email": "メール",
     "products": "製品",
     "support": "サポート",
     "company": "会社",

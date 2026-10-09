@@ -9,7 +9,11 @@
     "support": "Support",
     "explore": "Explore",
     "warranty": "Warranty",
-    "uniq": "UNIQ"
+    "uniq": "UNIQ",
+    "primaryLabel": "Primary navigation",
+    "homeLabel": "UNIQ home",
+    "menuOpen": "Open navigation menu",
+    "menuClose": "Close navigation menu"
   },
   "hero": {
     "subtitle": "UNIQ // MODERN LIVING",
@@ -26,10 +30,10 @@
     "text": "We believe the best appliance is the one you don't have to worry about. Minimalist in design, optimal in performance, UNIQ brings a quiet space and peace of mind for the ones you love."
   },
   "trust": {
-    "shipping": "Nationwide Delivery",
-    "warranty": "E-Warranty",
-    "support": "Online Support",
-    "payment": "Flexible Payment"
+    "design": "Thoughtful design",
+    "warranty": "Official warranty",
+    "support": "Online support",
+    "performance": "Everyday performance"
   },
   "eco": {
     "vacuum": {
@@ -110,6 +114,14 @@
   },
   "footer": {
     "desc": "Pioneering technology for modern living.",
+    "legalTitle": "Legal information",
+    "legalDisclosure": "UNIQ is a website introducing the brand and its products. It does not accept orders or conduct online sales. Purchases, payments, delivery, returns, and all commercial transactions take place at SIMI.vn.",
+    "simiLink": "SIMI.vn",
+    "siteOperator": "Website operator",
+    "taxCode": "Tax ID",
+    "address": "Address",
+    "hotline": "Hotline",
+    "email": "Email",
     "products": "Products",
     "support": "Support",
     "company": "Company",
