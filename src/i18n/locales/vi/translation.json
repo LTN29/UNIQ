@@ -83,7 +83,10 @@
     "t4": "Kiểm soát âm thanh"
   },
   "supportSection": {
-    "title": "Hỗ trợ khách hàng",
+    "subtitle": "Dịch vụ khách hàng",
+    "title1": "Đồng hành cùng bạn trong từng khoảnh khắc ",
+    "title2": "trải nghiệm.",
+    "explore": "Khám phá",
     "s1": {
       "title": "Kích hoạt bảo hành",
       "desc": "Kích hoạt nhanh chóng quyền lợi của bạn."
@@ -98,7 +101,8 @@
     }
   },
   "newsSection": {
-    "title": "Tin tức & Sự kiện",
+    "sectionTitle": "Tin tức & Sự kiện",
+    "date": "14 Tháng 7, 2026",
     "n1": {
       "cat": "Sản phẩm mới",
       "title": "Ra mắt thế hệ máy hút bụi không dây đột phá 2026"
@@ -137,28 +141,6 @@
     "title2": "ngôi nhà hiện đại.",
     "explore": "Khám phá"
   },
-  "newsSection": {
-    "sectionTitle": "Tin tức & Sự kiện",
-    "date": "14 Tháng 7, 2026",
-    "n1": {
-      "cat": "Sản phẩm mới",
-      "title": "Ra mắt thế hệ máy hút bụi không dây đột phá 2026"
-    },
-    "n2": { "cat": "Tips & Tricks", "title": "5 cách bảo quản pin thiết bị gia dụng" },
-    "n3": { "cat": "Sự kiện", "title": "UNIQ tại triển lãm công nghệ" }
-  },
-  "supportSection": {
-    "subtitle": "Dịch vụ khách hàng",
-    "title1": "Đồng hành cùng bạn trong từng khoảnh khắc ",
-    "title2": "trải nghiệm.",
-    "explore": "Khám phá",
-    "s1": {
-      "title": "Kích hoạt bảo hành",
-      "desc": "Kích hoạt nhanh chóng quyền lợi của bạn."
-    },
-    "s2": { "title": "Kiểm tra hạn bảo hành", "desc": "Tra cứu thông tin thiết bị." },
-    "s3": { "title": "Theo dõi phiếu bảo hành", "desc": "Cập nhật tiến độ sửa chữa." }
-  },
   "appSection": {
     "subtitle1": "Ứng dụng UNIQ",
     "subtitle2": "(Đang giai đoạn phát triển)",
@@ -178,5 +160,40 @@
       "title": "Bảo mật đa lớp",
       "desc": "An toàn dữ liệu tuyệt đối với tiêu chuẩn mã hóa đầu cuối, đảm bảo không gian riêng tư của bạn luôn được bảo vệ."
     }
+  },
+  "pages": {
+    "productsTitle1": "Thiết bị cho",
+    "productsTitle2": "ngôi nhà hiện đại",
+    "productsIntro": "Máy hút bụi không dây, máy làm sạch hơi nước, tăm nước, quạt, đèn học và đồ gia dụng UNIQ. Bảo hành điện tử, mua chính hãng tại SIMI.vn.",
+    "all": "Tất cả",
+    "explore": "Xem chi tiết",
+    "buy": "Mua tại SIMI.vn",
+    "activate": "Kích hoạt bảo hành",
+    "video": "Xem video hướng dẫn",
+    "highlights": "Điểm nổi bật",
+    "specs": "Thông số kỹ thuật",
+    "inBox": "Trong hộp",
+    "faq": "Câu hỏi thường gặp",
+    "notes": "Lưu ý khi sử dụng",
+    "related": "Bài viết liên quan",
+    "otherProducts": "Sản phẩm khác",
+    "summary": "Trả lời nhanh",
+    "updated": "Cập nhật",
+    "inArticle": "Sản phẩm trong bài",
+    "newsTitle1": "Tin tức",
+    "newsTitle2": "& hướng dẫn",
+    "newsIntro": "So sánh, hướng dẫn sử dụng và bảo dưỡng thiết bị UNIQ, viết từ thông số chính thức.",
+    "allNews": "Tất cả bài viết",
+    "readMore": "Đọc bài viết",
+    "home": "Trang chủ",
+    "products": "Sản phẩm",
+    "news": "Tin tức",
+    "warranty": {
+      "motor-24": "Bảo hành: động cơ 24 tháng · máy 12 tháng · pin 6 tháng",
+      "12": "Bảo hành 12 tháng, bảo hành điện tử tự kích hoạt khi nhận hàng",
+      "none": "Sản phẩm không có mạch điện, không thuộc diện bảo hành điện tử"
+    },
+    "source": "Thông số theo trang sản phẩm chính thức trên SIMI.vn.",
+    "notFound": "Không tìm thấy trang"
   }
 }

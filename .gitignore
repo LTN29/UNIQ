@@ -54,3 +54,4 @@ nginx/logs/
 !docker-compose.yml
 !.dockerignore
 !nginx.conf
+dist-ssr/

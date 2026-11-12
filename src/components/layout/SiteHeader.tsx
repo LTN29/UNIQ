@@ -10,6 +10,7 @@ import { mainNavigation } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { cn } from '@/lib/cn';
+import { SiteLink } from '@/components/ui/SiteLink';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 
 export function SiteHeader() {
@@ -87,24 +88,24 @@ export function SiteHeader() {
         aria-label={t('nav.primaryLabel')}
         className="flex items-center justify-between gap-6"
       >
-        <a
-          href="#top"
+        <SiteLink
+          href="/"
           className="flex items-center gap-2 relative z-50 transition-transform hover:scale-105"
           aria-label={t('nav.homeLabel')}
         >
           <img src={IMAGES.logo} alt="UNIQ Logo" className="h-8 md:h-10 w-auto" />
-        </a>
+        </SiteLink>
 
         <div ref={navRef} className="hidden items-center gap-7 lg:flex">
           {mainNavigation.map((item) => (
-            <a
+            <SiteLink
               key={item.href}
               href={item.href}
               className="text-sm font-semibold text-graphite transition-colors hover:text-brand-red relative group py-2"
             >
               {t(item.label)}
               <span className="absolute bottom-1 left-0 w-0 h-[1px] bg-brand-red transition-all duration-300 group-hover:w-full group-focus-visible:w-full" />
-            </a>
+            </SiteLink>
           ))}
 
           <div className="flex items-center gap-3 ml-2">
@@ -117,12 +118,12 @@ export function SiteHeader() {
             >
               {t('nav.warranty')}
             </a>
-            <a
-              href="#products"
+            <SiteLink
+              href="/products"
               className="inline-flex h-9 items-center justify-center rounded-md bg-brand-red px-4 text-sm font-medium text-pure-white transition-colors hover:bg-brand-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
             >
               {t('nav.explore')}
-            </a>
+            </SiteLink>
           </div>
         </div>
 
@@ -149,7 +150,7 @@ export function SiteHeader() {
           className="fixed inset-0 top-[60px] z-40 bg-pure-white px-6 py-8 lg:hidden flex flex-col gap-6 overflow-y-auto"
         >
           {mainNavigation.map((item) => (
-            <a
+            <SiteLink
               key={item.href}
               href={item.href}
               onClick={() => {
@@ -159,7 +160,7 @@ export function SiteHeader() {
               className="text-2xl font-semibold text-graphite border-b border-border pb-4 hover:text-brand-red transition-colors focus-visible:outline-none focus-visible:text-brand-red"
             >
               {t(item.label)}
-            </a>
+            </SiteLink>
           ))}
           <div className="flex flex-col gap-4 mt-8 pb-10">
             <a
@@ -171,13 +172,13 @@ export function SiteHeader() {
             >
               {t('nav.warranty')}
             </a>
-            <a
-              href="#products"
+            <SiteLink
+              href="/products"
               onClick={() => setIsMobileMenuOpen(false)}
               className="inline-flex h-12 items-center justify-center rounded-md bg-brand-red px-4 text-base font-medium text-pure-white transition-colors hover:bg-brand-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
             >
               {t('nav.explore')}
-            </a>
+            </SiteLink>
           </div>
         </div>
       )}

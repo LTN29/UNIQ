@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
 import { Globe } from 'lucide-react';
 
 import {
@@ -9,10 +10,12 @@ import {
   savePreferredLanguage,
   type LanguageCode,
 } from '@/i18n/domainLocale';
+import { languageHref } from '@/i18n/site';
 import { cn } from '@/lib/cn';
 
 export function LanguageSwitcher() {
   const { i18n } = useTranslation();
+  const { pathname, hash } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const availableLanguages = getDomainProfile().availableLanguages;
@@ -35,11 +38,9 @@ export function LanguageSwitcher() {
     return null;
   }
 
-  const changeLanguage = (lng: LanguageCode) => {
-    i18n.changeLanguage(lng);
-    savePreferredLanguage(lng);
-    setIsOpen(false);
-  };
+  // Each language has its own URL, so switching is a normal link (crawlable, shareable).
+  const hrefFor = (lng: LanguageCode) =>
+    languageHref(pathname, lng, window.location.hostname, import.meta.env.BASE_URL) + hash;
 
   const resolvedLanguage = i18n.resolvedLanguage ?? '';
   const activeLanguage = isLanguageCode(resolvedLanguage)
@@ -64,9 +65,12 @@ export function LanguageSwitcher() {
         <div className="absolute right-0 mt-2 w-36 rounded-md border border-border bg-pure-white shadow-lg z-50">
           <div className="py-1">
             {visibleLanguages.map((lang) => (
-              <button
+              <a
                 key={lang.code}
-                onClick={() => changeLanguage(lang.code)}
+                href={hrefFor(lang.code)}
+                hrefLang={lang.code}
+                lang={lang.code}
+                onClick={() => savePreferredLanguage(lang.code)}
                 className={cn(
                   'block w-full px-4 py-2 text-left text-sm transition-colors',
                   activeLanguage === lang.code
@@ -75,7 +79,7 @@ export function LanguageSwitcher() {
                 )}
               >
                 {lang.label}
-              </button>
+              </a>
             ))}
           </div>
         </div>

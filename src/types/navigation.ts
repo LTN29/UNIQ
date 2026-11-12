@@ -1,6 +1,7 @@
 export type NavigationItem = {
   label: string;
-  href: `#${string}`;
+  /** Path inside the site ('/products') or a section of the home page ('/#about'). */
+  href: string;
 };
 
 export type FooterLinkGroup = {

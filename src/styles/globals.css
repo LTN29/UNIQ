@@ -136,3 +136,101 @@ svg {
     animation-iteration-count: 1;
   }
 }
+
+/* Article body (news pages): same type scale and colours as the rest of the site. */
+.article-body {
+  color: var(--color-muted-foreground);
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.article-body h2 {
+  margin: 4rem 0 1.25rem;
+  color: var(--color-foreground);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.article-body h3 {
+  margin: 2.5rem 0 0.75rem;
+  color: var(--color-foreground);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.article-body p {
+  margin: 0 0 1.5rem;
+}
+
+.article-body strong {
+  color: var(--color-foreground);
+  font-weight: 600;
+}
+
+.article-body ul,
+.article-body ol {
+  margin: 0 0 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.article-body ul {
+  list-style: disc;
+}
+
+.article-body ol {
+  list-style: decimal;
+}
+
+.article-body li {
+  margin-bottom: 0.5rem;
+}
+
+.article-body li::marker {
+  color: var(--color-brand-red);
+}
+
+.article-body table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.article-body th,
+.article-body td {
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  min-width: 8rem;
+}
+
+.article-body thead th {
+  color: var(--color-brand-red);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.article-body tbody th {
+  color: var(--color-foreground);
+  font-weight: 500;
+}
+
+.article-body td {
+  color: var(--color-foreground);
+}
+
+.article-body .source {
+  font-size: 0.875rem;
+}

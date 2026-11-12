@@ -6,6 +6,7 @@ import { Container } from '@/components/ui/Container';
 import { VisualPlaceholder } from '@/components/ui/VisualPlaceholder';
 import { productEcosystemData } from '@/data';
 import { cn } from '@/lib/cn';
+import { SiteLink } from '@/components/ui/SiteLink';
 
 export function ProductEcosystemSection() {
   const { t } = useTranslation();
@@ -178,8 +179,8 @@ export function ProductEcosystemSection() {
                     {t(item.description)}
                   </p>
 
-                  <a
-                    href="#products"
+                  <SiteLink
+                    href={`/products/${item.slug}`}
                     className="inline-flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-graphite group-hover:text-brand-red transition-colors duration-300"
                   >
                     <span className="relative overflow-hidden">
@@ -191,7 +192,7 @@ export function ProductEcosystemSection() {
                       </span>
                     </span>
                     <span className="w-8 h-[1px] bg-graphite group-hover:bg-brand-red transition-colors duration-300 group-hover:w-12" />
-                  </a>
+                  </SiteLink>
                 </div>
               </div>
             );

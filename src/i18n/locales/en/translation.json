@@ -83,7 +83,10 @@
     "t4": "Acoustic Control"
   },
   "supportSection": {
-    "title": "Customer Support",
+    "subtitle": "Customer Service",
+    "title1": "With you in every moment of the ",
+    "title2": "experience.",
+    "explore": "Explore",
     "s1": {
       "title": "Activate Warranty",
       "desc": "Quickly activate your benefits."
@@ -93,23 +96,24 @@
       "desc": "Look up device information."
     },
     "s3": {
-      "title": "Track Warranty Ticket",
+      "title": "Track Repair Status",
       "desc": "Update repair progress."
     }
   },
   "newsSection": {
-    "title": "News & Events",
+    "sectionTitle": "News & Events",
+    "date": "July 14, 2026",
     "n1": {
       "cat": "New Product",
-      "title": "Launch of the breakthrough 2026 cordless vacuum generation"
+      "title": "Launch of breakthrough cordless vacuum 2026"
     },
     "n2": {
       "cat": "Tips & Tricks",
-      "title": "5 ways to preserve home appliance batteries"
+      "title": "5 ways to maintain appliance battery"
     },
     "n3": {
       "cat": "Event",
-      "title": "UNIQ at the technology exhibition"
+      "title": "UNIQ at tech expo"
     }
   },
   "footer": {
@@ -137,25 +141,6 @@
     "title2": "the modern home.",
     "explore": "Explore"
   },
-  "newsSection": {
-    "sectionTitle": "News & Events",
-    "date": "July 14, 2026",
-    "n1": {
-      "cat": "New Product",
-      "title": "Launch of breakthrough cordless vacuum 2026"
-    },
-    "n2": { "cat": "Tips & Tricks", "title": "5 ways to maintain appliance battery" },
-    "n3": { "cat": "Event", "title": "UNIQ at tech expo" }
-  },
-  "supportSection": {
-    "subtitle": "Customer Service",
-    "title1": "With you in every moment of the ",
-    "title2": "experience.",
-    "explore": "Explore",
-    "s1": { "title": "Activate Warranty", "desc": "Quickly activate your benefits." },
-    "s2": { "title": "Check Warranty Status", "desc": "Look up device information." },
-    "s3": { "title": "Track Repair Status", "desc": "Update repair progress." }
-  },
   "appSection": {
     "subtitle1": "UNIQ App",
     "subtitle2": "(Under development)",
@@ -175,5 +160,40 @@
       "title": "Multi-layer security",
       "desc": "Absolute data safety with end-to-end encryption standards, ensuring your private space is always protected."
     }
+  },
+  "pages": {
+    "productsTitle1": "Appliances for",
+    "productsTitle2": "the modern home",
+    "productsIntro": "UNIQ cordless vacuums, steam cleaner, water flossers, fan, desk lamps and home helpers. Electronic warranty, sold officially at SIMI.vn.",
+    "all": "All",
+    "explore": "View details",
+    "buy": "Buy at SIMI.vn",
+    "activate": "Activate warranty",
+    "video": "Watch the how-to video",
+    "highlights": "Highlights",
+    "specs": "Specifications",
+    "inBox": "In the box",
+    "faq": "Frequently asked questions",
+    "notes": "Before you use it",
+    "related": "Related articles",
+    "otherProducts": "More products",
+    "summary": "Quick answer",
+    "updated": "Updated",
+    "inArticle": "Products in this article",
+    "newsTitle1": "News",
+    "newsTitle2": "& guides",
+    "newsIntro": "Comparisons, how-to and care guides for UNIQ appliances, written from the official specifications.",
+    "allNews": "All articles",
+    "readMore": "Read article",
+    "home": "Home",
+    "products": "Products",
+    "news": "News",
+    "warranty": {
+      "motor-24": "Warranty: motor 24 months · unit 12 months · battery 6 months",
+      "12": "12-month warranty, activated electronically on delivery",
+      "none": "No electronics, not covered by the electronic warranty"
+    },
+    "source": "Specifications from the official product pages on SIMI.vn.",
+    "notFound": "Page not found"
   }
 }

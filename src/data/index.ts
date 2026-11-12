@@ -16,6 +16,7 @@ export const productEcosystemData = [
     colSpan: 2,
     rowSpan: 2,
     imageSrcs: IMAGES.ecosystem.vacuum,
+    slug: 'free-a9-pro',
   },
   {
     id: '2',
@@ -24,6 +25,7 @@ export const productEcosystemData = [
     colSpan: 1,
     rowSpan: 1,
     imageSrcs: IMAGES.ecosystem.waterFlosser,
+    slug: 'sonic-f4',
   },
   {
     id: '3',
@@ -32,6 +34,7 @@ export const productEcosystemData = [
     colSpan: 1,
     rowSpan: 1,
     imageSrcs: IMAGES.ecosystem.fan,
+    slug: 'flow-c6-pro',
   },
   {
     id: '4',
@@ -40,6 +43,7 @@ export const productEcosystemData = [
     colSpan: 2,
     rowSpan: 1,
     imageSrcs: IMAGES.ecosystem.steamCleaner,
+    slug: 'vortex-x5',
   },
   {
     id: '5',
@@ -48,6 +52,7 @@ export const productEcosystemData = [
     colSpan: 1,
     rowSpan: 1,
     imageSrcs: IMAGES.ecosystem.lamp,
+    slug: 'solar-e7',
   },
 ];
 
@@ -100,26 +105,3 @@ export const supportData = [
   },
 ];
 
-export const newsData = [
-  {
-    id: '1',
-    category: 'newsSection.n1.cat',
-    title: 'newsSection.n1.title',
-    size: 'large',
-    imageSrc: IMAGES.news[0],
-  },
-  {
-    id: '2',
-    category: 'newsSection.n2.cat',
-    title: 'newsSection.n2.title',
-    size: 'small',
-    imageSrc: IMAGES.news[1],
-  },
-  {
-    id: '3',
-    category: 'newsSection.n3.cat',
-    title: 'newsSection.n3.title',
-    size: 'small',
-    imageSrc: IMAGES.news[2],
-  },
-];
