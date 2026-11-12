@@ -81,7 +81,7 @@ export function ProductsPage() {
   let counter = 0;
 
   return (
-    <main className="flex-1 pt-32 md:pt-40 pb-16 bg-pure-white">
+    <main className="flex-1 pt-28 md:pt-36 lg:pt-32 pb-16 bg-pure-white">
       <Container>
         <Breadcrumbs items={[{ label: t('pages.home'), href: '/' }, { label: t('pages.products') }]} />
         <EditorialHeading as="h1" light={t('pages.productsTitle1')} bold={t('pages.productsTitle2')} label={`Products // ${pad(productContent.length)}`} />
@@ -108,7 +108,7 @@ export function ProductsPage() {
         return (
           <section key={category} id={category} className={cn('scroll-mt-24 py-24 md:py-32', ci % 2 === 1 && 'bg-warm-white')}>
             <Container>
-              <div className="mb-20 flex items-end justify-between border-b border-border/50 pb-6">
+              <div className="mb-12 md:mb-16 lg:mb-20 flex items-end justify-between border-b border-border/50 pb-6">
                 <h2 className="text-3xl md:text-5xl font-editorial italic font-light text-graphite">{categories[category][lang]}</h2>
                 <span className="font-mono text-sm tracking-widest uppercase text-brand-red">
                   {pad(ci + 1)} // {pad(items.length)}

@@ -108,7 +108,7 @@ export function FeaturedProductSection() {
     <section
       id="solutions"
       ref={sectionRef}
-      className="relative bg-surface border-t border-border/50 scroll-mt-24 pt-24 pb-32 md:pt-32 md:pb-40"
+      className="relative bg-surface border-t border-border/50 scroll-mt-24 pt-16 pb-20 md:pt-28 md:pb-32 lg:pt-32 lg:pb-40"
     >
       <Container className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
         {/* Visual Column (CSS Sticky on Desktop) */}
@@ -155,7 +155,7 @@ export function FeaturedProductSection() {
           {featuredFeatures.map((feature, index) => (
             <div
               key={feature.id}
-              className="feature-panel lg:min-h-[70vh] flex flex-col justify-center mb-24 lg:mb-0 relative"
+              className="feature-panel lg:min-h-[70vh] flex flex-col justify-center mb-16 md:mb-24 lg:mb-0 relative"
             >
               <div className="max-w-lg lg:ml-auto bg-surface/90 backdrop-blur-md p-8 lg:p-0 lg:bg-transparent lg:backdrop-blur-none border border-border/50 lg:border-none">
                 <div className="flex items-center gap-4 mb-8">

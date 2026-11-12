@@ -13,7 +13,10 @@
     "primaryLabel": "メインナビゲーション",
     "homeLabel": "UNIQホーム",
     "menuOpen": "ナビゲーションメニューを開く",
-    "menuClose": "ナビゲーションメニューを閉じる"
+    "menuClose": "ナビゲーションメニューを閉じる",
+    "allProducts": "すべての製品",
+    "productsMenu": "製品メニュー",
+    "featured": "注目"
   },
   "hero": {
     "subtitle": "UNIQ // モダンリビング",
@@ -140,7 +143,10 @@
   "ecosystemSection": {
     "title1": "のためのエコシステム ",
     "title2": "モダンな家庭。",
-    "explore": "探索する"
+    "explore": "探索する",
+    "all": "すべて",
+    "filterLabel": "カテゴリーで絞り込む",
+    "viewAll": "すべての製品を見る"
   },
   "appSection": {
     "subtitle1": "UNIQアプリ",

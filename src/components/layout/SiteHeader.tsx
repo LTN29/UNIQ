@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { gsap } from '@/animations/gsap';
 import { useGSAP } from '@gsap/react';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +13,7 @@ import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { cn } from '@/lib/cn';
 import { SiteLink } from '@/components/ui/SiteLink';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
+import { MobileProductsList, ProductsMegaPanel } from './ProductsMenu';
 
 export function SiteHeader() {
   const { t } = useTranslation();
@@ -20,8 +22,33 @@ export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const [isProductsOpen, setIsProductsOpen] = useState(false);
+  const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const { pathname } = useLocation();
 
   useLockBodyScroll(isMobileMenuOpen);
+
+  // Products drop-down: opens on hover or click, closes shortly after the pointer leaves.
+  const openProducts = () => {
+    clearTimeout(closeTimer.current);
+    setIsProductsOpen(true);
+  };
+  const closeProductsSoon = () => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setIsProductsOpen(false), 160);
+  };
+  const closeProducts = () => {
+    clearTimeout(closeTimer.current);
+    setIsProductsOpen(false);
+  };
+
+  useEffect(() => {
+    setIsProductsOpen(false);
+    setIsMobileProductsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -33,7 +60,9 @@ export function SiteHeader() {
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isMobileMenuOpen) {
+      if (e.key !== 'Escape') return;
+      setIsProductsOpen(false);
+      if (isMobileMenuOpen) {
         setIsMobileMenuOpen(false);
         menuToggleRef.current?.focus();
       }
@@ -78,9 +107,13 @@ export function SiteHeader() {
       ref={headerRef}
       className={cn(
         'fixed top-0 left-0 z-50 w-full transition-all duration-300',
-        isScrolled || isMobileMenuOpen
-          ? 'bg-white/90 backdrop-blur-md border-b border-border py-3 shadow-sm'
-          : 'bg-transparent py-5',
+        // No backdrop-filter while a menu is open: it would make the fixed mobile
+        // menu size itself to the header instead of the screen.
+        isMobileMenuOpen || isProductsOpen
+          ? 'bg-pure-white border-b border-border py-3 shadow-sm'
+          : isScrolled
+            ? 'bg-white/90 backdrop-blur-md border-b border-border py-3 shadow-sm'
+            : 'bg-transparent py-5',
       )}
     >
       <Container
@@ -97,16 +130,48 @@ export function SiteHeader() {
         </SiteLink>
 
         <div ref={navRef} className="hidden items-center gap-7 lg:flex">
-          {mainNavigation.map((item) => (
-            <SiteLink
-              key={item.href}
-              href={item.href}
-              className="text-sm font-semibold text-graphite transition-colors hover:text-brand-red relative group py-2"
-            >
-              {t(item.label)}
-              <span className="absolute bottom-1 left-0 w-0 h-[1px] bg-brand-red transition-all duration-300 group-hover:w-full group-focus-visible:w-full" />
-            </SiteLink>
-          ))}
+          {mainNavigation.map((item) =>
+            item.href === '/products' ? (
+              <div key={item.href} className="flex items-center" onMouseEnter={openProducts} onMouseLeave={closeProductsSoon}>
+                <SiteLink
+                  href={item.href}
+                  onClick={closeProducts}
+                  className={cn(
+                    'text-sm font-semibold transition-colors hover:text-brand-red relative group py-2',
+                    isProductsOpen ? 'text-brand-red' : 'text-graphite',
+                  )}
+                >
+                  {t(item.label)}
+                  <span
+                    className={cn(
+                      'absolute bottom-1 left-0 h-[1px] bg-brand-red transition-all duration-300 group-hover:w-full group-focus-visible:w-full',
+                      isProductsOpen ? 'w-full' : 'w-0',
+                    )}
+                  />
+                </SiteLink>
+                <button
+                  type="button"
+                  onClick={() => (isProductsOpen ? closeProducts() : openProducts())}
+                  aria-expanded={isProductsOpen}
+                  aria-controls="products-menu"
+                  aria-label={t('nav.productsMenu')}
+                  className="ml-0.5 inline-flex size-6 items-center justify-center rounded text-graphite hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+                >
+                  <ChevronDown size={14} className={cn('transition-transform duration-300', isProductsOpen && 'rotate-180')} />
+                </button>
+                {isProductsOpen && <ProductsMegaPanel id="products-menu" onNavigate={closeProducts} />}
+              </div>
+            ) : (
+              <SiteLink
+                key={item.href}
+                href={item.href}
+                className="text-sm font-semibold text-graphite transition-colors hover:text-brand-red relative group py-2"
+              >
+                {t(item.label)}
+                <span className="absolute bottom-1 left-0 w-0 h-[1px] bg-brand-red transition-all duration-300 group-hover:w-full group-focus-visible:w-full" />
+              </SiteLink>
+            ),
+          )}
 
           <div className="flex items-center gap-3 ml-2">
             <LanguageSwitcher />
@@ -149,19 +214,46 @@ export function SiteHeader() {
           id="mobile-menu"
           className="fixed inset-0 top-[60px] z-40 bg-pure-white px-6 py-8 lg:hidden flex flex-col gap-6 overflow-y-auto"
         >
-          {mainNavigation.map((item) => (
-            <SiteLink
-              key={item.href}
-              href={item.href}
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                menuToggleRef.current?.focus();
-              }}
-              className="text-2xl font-semibold text-graphite border-b border-border pb-4 hover:text-brand-red transition-colors focus-visible:outline-none focus-visible:text-brand-red"
-            >
-              {t(item.label)}
-            </SiteLink>
-          ))}
+          {mainNavigation.map((item) =>
+            item.href === '/products' ? (
+              <div key={item.href} className="border-b border-border pb-4">
+                <div className="flex items-center justify-between gap-4">
+                  <SiteLink
+                    href={item.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="text-2xl font-semibold text-graphite hover:text-brand-red transition-colors focus-visible:outline-none focus-visible:text-brand-red"
+                  >
+                    {t(item.label)}
+                  </SiteLink>
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileProductsOpen((v) => !v)}
+                    aria-expanded={isMobileProductsOpen}
+                    aria-controls="mobile-products-menu"
+                    aria-label={t('nav.productsMenu')}
+                    className="inline-flex size-10 items-center justify-center rounded-md border border-border text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+                  >
+                    <ChevronDown size={20} className={cn('transition-transform duration-300', isMobileProductsOpen && 'rotate-180')} />
+                  </button>
+                </div>
+                {isMobileProductsOpen && (
+                  <MobileProductsList id="mobile-products-menu" onNavigate={() => setIsMobileMenuOpen(false)} />
+                )}
+              </div>
+            ) : (
+              <SiteLink
+                key={item.href}
+                href={item.href}
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  menuToggleRef.current?.focus();
+                }}
+                className="text-2xl font-semibold text-graphite border-b border-border pb-4 hover:text-brand-red transition-colors focus-visible:outline-none focus-visible:text-brand-red"
+              >
+                {t(item.label)}
+              </SiteLink>
+            ),
+          )}
           <div className="flex flex-col gap-4 mt-8 pb-10">
             <a
               href={siteConfig.warrantyLookupUrl}

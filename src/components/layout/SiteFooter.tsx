@@ -10,9 +10,9 @@ export function SiteFooter() {
   const legalDisclosureParts = t('footer.legalDisclosure').split('SIMI.vn');
 
   return (
-    <footer className="bg-graphite text-silver py-20 border-t border-silver/10">
+    <footer className="bg-graphite text-silver py-16 md:py-20 border-t border-silver/10">
       <Container>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 mb-14 md:mb-20">
           <div className="col-span-1 lg:col-span-2">
             <SiteLink
               href="/"

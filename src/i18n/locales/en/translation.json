@@ -13,7 +13,10 @@
     "primaryLabel": "Primary navigation",
     "homeLabel": "UNIQ home",
     "menuOpen": "Open navigation menu",
-    "menuClose": "Close navigation menu"
+    "menuClose": "Close navigation menu",
+    "allProducts": "All products",
+    "productsMenu": "Products menu",
+    "featured": "Featured"
   },
   "hero": {
     "subtitle": "UNIQ // MODERN LIVING",
@@ -139,7 +142,10 @@
   "ecosystemSection": {
     "title1": "Ecosystem for ",
     "title2": "the modern home.",
-    "explore": "Explore"
+    "explore": "Explore",
+    "all": "All",
+    "filterLabel": "Filter products by category",
+    "viewAll": "View all products"
   },
   "appSection": {
     "subtitle1": "UNIQ App",

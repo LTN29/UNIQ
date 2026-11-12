@@ -59,6 +59,18 @@ html {
   scroll-behavior: smooth;
 }
 
+/*
+ * Desktop scale: everything is sized in rem, so the root size scales the whole
+ * page with the window height, like browser zoom. A 900px-tall window gets ~87%,
+ * a full-HD window ~92%, and 1030px+ stays at 100%. Phones and tablets are not
+ * affected.
+ */
+@media (min-width: 1024px) {
+  html {
+    font-size: clamp(87.5%, 1.55vh, 100%);
+  }
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;

@@ -9,7 +9,7 @@ export function NewsPage() {
   const { t } = useTranslation();
 
   return (
-    <main className="flex-1 pt-32 md:pt-40 pb-32 bg-pure-white">
+    <main className="flex-1 pt-28 md:pt-36 lg:pt-32 pb-20 md:pb-28 bg-pure-white">
       <Container>
         <Breadcrumbs items={[{ label: t('pages.home'), href: '/' }, { label: t('pages.news') }]} />
         <EditorialHeading as="h1" light={t('pages.newsTitle1')} bold={t('pages.newsTitle2')} label={`Journal // ${String(sortedPosts.length).padStart(2, '0')}`} />

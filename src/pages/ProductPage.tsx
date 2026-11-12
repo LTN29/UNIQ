@@ -40,7 +40,7 @@ export function ProductPage() {
   return (
     <main className="flex-1 bg-pure-white">
       {/* Hero */}
-      <section className="relative overflow-hidden pt-32 md:pt-40 pb-20 lg:pb-28">
+      <section className="relative overflow-hidden pt-28 md:pt-36 lg:pt-32 pb-16 lg:pb-20">
         <Container>
           <Breadcrumbs
             items={[
@@ -49,12 +49,12 @@ export function ProductPage() {
               { label: `UNIQ ${product.model}` },
             ]}
           />
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-7">
-              <div className="relative aspect-[4/5] sm:aspect-square bg-surface overflow-hidden">
+          <div className="grid md:grid-cols-12 gap-10 lg:gap-16 items-center">
+            <div className="md:col-span-6 lg:col-span-7">
+              <div className="relative aspect-square bg-surface overflow-hidden lg:aspect-auto lg:h-[clamp(24rem,calc(100svh-17rem),42rem)]">
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-6 left-4 font-display font-bold tracking-tighter text-black/5 leading-none text-[28vw] lg:text-[16rem] whitespace-nowrap select-none"
+                  className="pointer-events-none absolute -bottom-6 left-4 font-display font-bold tracking-tighter text-black/5 leading-none text-[28vw] md:text-[14vw] lg:text-[16rem] whitespace-nowrap select-none"
                 >
                   {modelMark(product.model)}
                 </span>
@@ -81,22 +81,22 @@ export function ProductPage() {
               )}
             </div>
 
-            <div className="lg:col-span-5 flex flex-col">
-              <div className="flex items-center gap-4 mb-8">
+            <div className="md:col-span-6 lg:col-span-5 flex flex-col">
+              <div className="flex items-center gap-4 mb-6 lg:mb-8">
                 <span className="text-brand-red font-mono font-medium text-xs tracking-widest uppercase">
                   UNIQ // {category}
                 </span>
                 <div className="w-12 h-[1px] bg-border" />
               </div>
-              <h1 className="mb-8">
-                <span className="block text-6xl lg:text-8xl font-display font-bold tracking-tighter text-graphite leading-[0.95]">
+              <h1 className="mb-6 lg:mb-8">
+                <span className="block text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-display font-bold tracking-tighter text-graphite leading-[0.95]">
                   {product.model}
                 </span>
-                <span className="mt-5 block text-2xl lg:text-3xl font-editorial italic font-light text-graphite leading-snug">
+                <span className="mt-4 lg:mt-5 block text-2xl lg:text-3xl font-editorial italic font-light text-graphite leading-snug">
                   {text.name}
                 </span>
               </h1>
-              <p className="text-lg text-muted-foreground leading-relaxed font-light mb-10">{text.desc}</p>
+              <p className="text-lg text-muted-foreground leading-relaxed font-light mb-8 lg:mb-10">{text.desc}</p>
               <div className="flex flex-wrap items-center gap-3 mb-6">
                 <a
                   href={product.simiUrl}
@@ -137,14 +137,14 @@ export function ProductPage() {
               <div
                 key={label}
                 className={cn(
-                  'flex flex-col py-10 lg:py-14 px-4 lg:px-8',
+                  'flex flex-col py-8 lg:py-12 px-4 lg:px-8',
                   i % 2 === 1 && 'border-l border-border',
                   i >= 2 && 'border-t lg:border-t-0 border-border',
                   i === 2 && 'lg:border-l',
                 )}
               >
                 <dt className="order-2 mt-3 font-mono text-xs uppercase tracking-widest text-muted-foreground">{label}</dt>
-                <dd className="order-1 text-4xl lg:text-6xl font-display font-bold tracking-tighter text-graphite">{value}</dd>
+                <dd className="order-1 text-3xl sm:text-4xl lg:text-6xl font-display font-bold tracking-tighter text-graphite">{value}</dd>
               </div>
             ))}
           </dl>
@@ -152,9 +152,9 @@ export function ProductPage() {
       </section>
 
       {/* Story: highlights with real photos, alternating like the home page ecosystem */}
-      <section className="py-32 md:py-48 overflow-hidden">
+      <section className="py-20 md:py-32 lg:py-40 overflow-hidden">
         <Container>
-          <div className="mb-24 lg:mb-32 flex justify-between items-end border-b border-border/50 pb-8">
+          <div className="mb-16 md:mb-24 lg:mb-28 flex justify-between items-end border-b border-border/50 pb-8">
             <h2 className="text-4xl md:text-5xl lg:text-7xl font-editorial italic font-light text-graphite leading-[1.1] tracking-tight">
               {t('pages.highlights')}
             </h2>
@@ -162,11 +162,11 @@ export function ProductPage() {
               {product.model} // {pad(text.highlights.length)}
             </div>
           </div>
-          <div className="flex flex-col gap-32 lg:gap-40">
+          <div className="flex flex-col gap-20 md:gap-28 lg:gap-32">
             {story.map((h, index) => (
               <div
                 key={h.title}
-                className={cn('group flex flex-col lg:flex-row items-center gap-12 lg:gap-24', index % 2 === 1 && 'lg:flex-row-reverse')}
+                className={cn('group flex flex-col lg:flex-row items-center gap-8 md:gap-12 lg:gap-20', index % 2 === 1 && 'lg:flex-row-reverse')}
               >
                 <div className="w-full lg:w-1/2">
                   <div className="relative w-full overflow-hidden aspect-square bg-surface">
@@ -184,7 +184,7 @@ export function ProductPage() {
                     <span className="text-brand-red font-mono font-medium text-xs tracking-widest uppercase">{pad(index + 1)}</span>
                     <div className="w-12 h-[1px] bg-border" />
                   </div>
-                  <h3 className="text-4xl lg:text-5xl font-display font-semibold tracking-tight text-graphite mb-6 transition-colors duration-500 group-hover:text-brand-red">
+                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-display font-semibold tracking-tight text-graphite mb-4 lg:mb-6 transition-colors duration-500 group-hover:text-brand-red">
                     {h.title}
                   </h3>
                   <p className="text-lg text-muted-foreground leading-relaxed font-light max-w-md">{h.text}</p>
@@ -194,7 +194,7 @@ export function ProductPage() {
           </div>
 
           {moreHighlights.length > 0 && (
-            <div className="mt-32 grid md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12 border-t border-border pt-16">
+            <div className="mt-20 md:mt-28 grid md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-12 border-t border-border pt-16">
               {moreHighlights.map((h, i) => (
                 <div key={h.title}>
                   <span className="block mb-4 font-mono text-sm text-brand-red">{pad(storyCount + i + 1)}</span>
@@ -206,7 +206,7 @@ export function ProductPage() {
           )}
 
           {extraPhotos.length > 0 && (
-            <div className="mt-24 grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="mt-16 md:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-4">
               {extraPhotos.map((src) => (
                 <div key={src} className="aspect-square overflow-hidden bg-surface">
                   <img src={src} alt={text.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
@@ -218,7 +218,7 @@ export function ProductPage() {
       </section>
 
       {/* Specifications on black, like the technology section */}
-      <section className="relative overflow-hidden bg-black text-pure-white py-24 md:py-40">
+      <section className="relative overflow-hidden bg-black text-pure-white py-20 md:py-28 lg:py-32">
         <div aria-hidden="true" className="absolute inset-y-0 right-0 hidden lg:flex w-1/3 items-center justify-center opacity-30">
           <img src={product.cutouts[0]} alt="" loading="lazy" decoding="async" className="max-h-[80%] w-auto object-contain" />
         </div>
@@ -249,7 +249,7 @@ export function ProductPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-32">
+      <section className="py-20 md:py-28">
         <Container className="grid lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
             <h2 className="text-4xl md:text-5xl font-editorial italic font-light text-graphite leading-[1.1]">{t('pages.faq')}</h2>
@@ -277,7 +277,7 @@ export function ProductPage() {
       </section>
 
       {related.length > 0 && (
-        <section className="pb-32">
+        <section className="pb-20 md:pb-28">
           <Container>
             <div className="flex justify-between items-end mb-12 border-b border-border pb-6">
               <h2 className="text-3xl md:text-5xl font-display font-bold text-graphite">{t('pages.related')}</h2>
@@ -291,7 +291,7 @@ export function ProductPage() {
       )}
 
       {others.length > 0 && (
-        <section className="pb-32">
+        <section className="pb-20 md:pb-28">
           <Container>
             <div className="flex justify-between items-end mb-12 border-b border-border pb-6">
               <h2 className="text-3xl md:text-5xl font-display font-bold text-graphite">{t('pages.otherProducts')}</h2>

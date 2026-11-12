@@ -13,7 +13,10 @@
     "primaryLabel": "Điều hướng chính",
     "homeLabel": "Trang chủ UNIQ",
     "menuOpen": "Mở menu điều hướng",
-    "menuClose": "Đóng menu điều hướng"
+    "menuClose": "Đóng menu điều hướng",
+    "allProducts": "Tất cả sản phẩm",
+    "productsMenu": "Menu sản phẩm",
+    "featured": "Nổi bật"
   },
   "hero": {
     "subtitle": "UNIQ // MODERN LIVING",
@@ -139,7 +142,10 @@
   "ecosystemSection": {
     "title1": "Hệ sinh thái cho ",
     "title2": "ngôi nhà hiện đại.",
-    "explore": "Khám phá"
+    "explore": "Khám phá",
+    "all": "Tất cả",
+    "filterLabel": "Lọc sản phẩm theo nhóm",
+    "viewAll": "Xem tất cả sản phẩm"
   },
   "appSection": {
     "subtitle1": "Ứng dụng UNIQ",

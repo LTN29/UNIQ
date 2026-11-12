@@ -21,7 +21,9 @@ const domainProfiles: Record<string, DomainProfile> = {
     hostname: 'uniqvietnam.com',
     siteUrl: 'https://uniqvietnam.com',
     defaultLanguage: 'vi',
-    availableLanguages: ['vi'],
+    // The site itself is Vietnamese only; English and Japanese in the switcher
+    // link to the same page on uniq-home.com.
+    availableLanguages: ['vi', 'en', 'ja'],
     market: 'vietnam',
   },
   'uniq-home.com': {

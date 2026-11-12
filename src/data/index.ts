@@ -8,54 +8,6 @@ export const trustData = [
   { id: '4', title: 'trust.performance', icon: 'activity' },
 ];
 
-export const productEcosystemData = [
-  {
-    id: '1',
-    title: 'eco.vacuum.title',
-    description: 'eco.vacuum.desc',
-    colSpan: 2,
-    rowSpan: 2,
-    imageSrcs: IMAGES.ecosystem.vacuum,
-    slug: 'free-a9-pro',
-  },
-  {
-    id: '2',
-    title: 'eco.waterFlosser.title',
-    description: 'eco.waterFlosser.desc',
-    colSpan: 1,
-    rowSpan: 1,
-    imageSrcs: IMAGES.ecosystem.waterFlosser,
-    slug: 'sonic-f4',
-  },
-  {
-    id: '3',
-    title: 'eco.fan.title',
-    description: 'eco.fan.desc',
-    colSpan: 1,
-    rowSpan: 1,
-    imageSrcs: IMAGES.ecosystem.fan,
-    slug: 'flow-c6-pro',
-  },
-  {
-    id: '4',
-    title: 'eco.steamCleaner.title',
-    description: 'eco.steamCleaner.desc',
-    colSpan: 2,
-    rowSpan: 1,
-    imageSrcs: IMAGES.ecosystem.steamCleaner,
-    slug: 'vortex-x5',
-  },
-  {
-    id: '5',
-    title: 'eco.lamp.title',
-    description: 'eco.lamp.desc',
-    colSpan: 1,
-    rowSpan: 1,
-    imageSrcs: IMAGES.ecosystem.lamp,
-    slug: 'solar-e7',
-  },
-];
-
 export const featuredFeatures = [
   {
     id: '1',

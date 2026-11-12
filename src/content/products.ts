@@ -645,3 +645,11 @@ export function getProduct(slug: string) {
 export function productText(product: ProductContent, lang: LanguageCode): ProductText {
   return product.text[lang] ?? product.text.vi;
 }
+
+/** Display order of the categories in menus and lists. */
+export const CATEGORY_ORDER: CategoryId[] = ['cleaning', 'personal-care', 'living'];
+
+/** The short model code drawn large behind a product: 'Flow C6 Pro' → 'C6'. */
+export function modelMark(model: string): string {
+  return model.split(' ').find((w) => /\d/.test(w)) ?? model.split(' ').pop() ?? model;
+}

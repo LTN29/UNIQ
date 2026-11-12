@@ -22,7 +22,7 @@ export function ArticlePage() {
   const more = sortedPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   return (
-    <main className="flex-1 pt-32 md:pt-40 pb-32 bg-pure-white">
+    <main className="flex-1 pt-28 md:pt-36 lg:pt-32 pb-20 md:pb-28 bg-pure-white">
       <Container>
         <Breadcrumbs items={[{ label: t('pages.home'), href: '/' }, { label: t('pages.news'), href: '/news' }, { label: text.category }]} />
         <article className="mx-auto max-w-3xl">
@@ -76,7 +76,7 @@ export function ArticlePage() {
         </article>
 
         {products.length > 0 && (
-          <section className="mt-32">
+          <section className="mt-20 md:mt-28">
             <h2 className="mb-12 border-b border-border pb-6 text-3xl md:text-5xl font-display font-bold text-graphite">{t('pages.inArticle')}</h2>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {products.map((p) => (
@@ -91,7 +91,7 @@ export function ArticlePage() {
         )}
 
         {more.length > 0 && (
-          <section className="mt-32">
+          <section className="mt-20 md:mt-28">
             <h2 className="mb-12 border-b border-border pb-6 text-3xl md:text-5xl font-display font-bold text-graphite">{t('pages.allNews')}</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
               {more.map((p) => <NewsCard key={p.slug} post={p} />)}

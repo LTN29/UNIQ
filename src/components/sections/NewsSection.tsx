@@ -65,7 +65,7 @@ export function NewsSection() {
     <section
       id="news"
       ref={sectionRef}
-      className="py-24 md:py-32 bg-pure-white scroll-mt-24"
+      className="py-16 md:py-24 lg:py-32 bg-pure-white scroll-mt-24"
     >
       <Container>
         <div className="flex justify-between items-end mb-12 border-b border-border pb-6">
