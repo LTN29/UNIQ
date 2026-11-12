@@ -39,7 +39,7 @@ export interface ProductContent {
   /** Warranty in months for the main unit (motor warranty for vacuums is longer). */
   warranty: string;
   cutouts: string[];
-  /** Product photos from SIMI.vn (in use, details), shown in the editorial rows. */
+  /** SIMI.vn product photos with the printed Vietnamese text removed (public/media/products), so they suit all three languages. */
   gallery: string[];
   text: Partial<Record<LanguageCode, ProductText>> & { vi: ProductText };
 }
@@ -62,10 +62,10 @@ export const productContent: ProductContent[] = [
     warranty: 'motor-24',
     cutouts: [`${CUT}/uniq-q5/uniq-q5-cutout.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/5-70398601-52c7-4bfa-bc20-afe72636385d.jpg?v=1793328387670',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/15.jpg?v=1793328387670',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/8-ebc0dd34-48b3-4fb1-8c70-ce5825e6cd18.jpg?v=1793328387670',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/7-b14e0a76-f78b-449b-a37a-21a18d4c41bc.jpg?v=1793328387670',
+      '/media/products/falcon-q5-1.webp',
+      '/media/products/falcon-q5-2.webp',
+      '/media/products/falcon-q5-3.webp',
+      '/media/products/falcon-q5-4.webp',
     ],
     text: {
       vi: {
@@ -109,10 +109,10 @@ export const productContent: ProductContent[] = [
     warranty: 'motor-24',
     cutouts: [`${CUT}/uniq-a9-pro/uniq-a9-pro-cutout.webp`, `${CUT}/uniq-a9-pro/uniq-a9-pro-2.webp`, `${CUT}/uniq-a9-pro/uniq-a9-pro-3.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/a9-4-jpeg.jpg?v=1792549322760',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/a9-10-jpeg.jpg?v=1792549322760',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/a9-11-jpeg.jpg?v=1792549322760',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/a9-8-jpeg.jpg?v=1792549322760',
+      '/media/products/free-a9-pro-1.webp',
+      '/media/products/free-a9-pro-2.webp',
+      '/media/products/free-a9-pro-3.webp',
+      '/media/products/free-a9-pro-4.webp',
     ],
     text: {
       vi: {
@@ -155,10 +155,10 @@ export const productContent: ProductContent[] = [
     warranty: 'motor-24',
     cutouts: [`${CUT}/uniq-a7/uniq-a7-cutout.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/vn-11134207-820l4-mf0mx23zrnrccd.jpg?v=1792549316100',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/5-group-696-optimized.png?v=1792549316100',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/8-group-681-optimized.png?v=1792549316100',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/7-group-675-optimized-optimized.png?v=1792549316100',
+      '/media/products/free-a7-1.webp',
+      '/media/products/free-a7-2.webp',
+      '/media/products/free-a7-3.webp',
+      '/media/products/free-a7-4.webp',
     ],
     text: {
       vi: {
@@ -201,10 +201,10 @@ export const productContent: ProductContent[] = [
     warranty: '12',
     cutouts: [`${CUT}/uniq-x5/uniq-x5-cutout.webp`, `${CUT}/uniq-x5/uniq-x5-2.webp`, `${CUT}/uniq-x5/uniq-x5-3.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/x5.png?v=1789638146390',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/3e94889f932a47aab442f02568665a28-tplv-aphluv4xwc-origin-jpeg-jpeg.jpg?v=1789638146390',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/04417e8525fe464e9c2047d53ac5c065-tplv-aphluv4xwc-origin-jpeg-jpeg.jpg?v=1789638146390',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/072ff4dacd014ad3ad7aee72f624b7a0-tplv-aphluv4xwc-origin-jpeg-jpeg.jpg?v=1789638146390',
+      '/media/products/vortex-x5-1.webp',
+      '/media/products/vortex-x5-2.webp',
+      '/media/products/vortex-x5-3.webp',
+      '/media/products/vortex-x5-4.webp',
     ],
     text: {
       vi: {
@@ -246,10 +246,9 @@ export const productContent: ProductContent[] = [
     warranty: '12',
     cutouts: [`${CUT}/uniq-g3/uniq-g3-cutout.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/2-7fd06582-86d7-49c4-8f49-03f78cfc3d78.jpg?v=1793602962037',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/3-c20be0e9-50c2-44d1-b5e7-2bc96e22005f.jpg?v=1793602962037',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/6.jpg?v=1793602962037',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/7-2d3bc00f-1d4e-4820-8644-ab21ebbe81cc.jpg?v=1793602962037',
+      '/media/products/glint-g3-1.webp',
+      '/media/products/glint-g3-2.webp',
+      '/media/products/glint-g3-3.webp',
     ],
     text: {
       vi: {
@@ -297,10 +296,10 @@ export const productContent: ProductContent[] = [
     warranty: 'none',
     cutouts: [`${CUT}/uniq-m1/uniq-m1-cutout.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/ava-3-laynha.png?v=1789638158783',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/09f43e430b8d4fb1ba86857c7c245b26-tplv-aphluv4xwc-origin-jpeg-jpeg.jpg?v=1789638158783',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/8d5d2820ef0744fdbb9f8a159e5fdecb-tplv-aphluv4xwc-origin-jpeg-jpeg.jpg?v=1789638158783',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/905aa1c49ca847bcb6d557f032867bc4-tplv-aphluv4xwc-origin-jpeg-jpeg.jpg?v=1789638158783',
+      '/media/products/lazymop-m1-1.webp',
+      '/media/products/lazymop-m1-2.webp',
+      '/media/products/lazymop-m1-3.webp',
+      '/media/products/lazymop-m1-4.webp',
     ],
     text: {
       vi: {
@@ -337,10 +336,10 @@ export const productContent: ProductContent[] = [
     warranty: '12',
     cutouts: [`${CUT}/uniq-s3/uniq-s3-cutout.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/vn-11134207-820l4-medrz5f7w8w719.jpg?v=1789638154743',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/vn-11134207-820l4-medrz5aqjym94f.jpg?v=1789638154743',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/vn-11134207-820l4-medrz79r2y2rf5.jpg?v=1789638154743',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/vn-11134207-820l4-medrz71ojthic5.jpg?v=1789638154743',
+      '/media/products/sonic-s3-1.webp',
+      '/media/products/sonic-s3-2.webp',
+      '/media/products/sonic-s3-3.webp',
+      '/media/products/sonic-s3-4.webp',
     ],
     text: {
       vi: {
@@ -381,10 +380,10 @@ export const productContent: ProductContent[] = [
     warranty: '12',
     cutouts: [`${CUT}/uniq-f4/uniq-f4-cutout.webp`, `${CUT}/uniq-f4/uniq-f4-2.webp`, `${CUT}/uniq-f4/uniq-f4-3.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/vn-11134207-820l4-medrk65ovd3afd.jpg?v=1789638153373',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/vn-11134207-820l4-medrgn1jgtfr15.jpg?v=1789638153373',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/vn-11134207-820l4-medrcyj949vod7.jpg?v=1789638153373',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/vn-11134207-820l4-medrcz0q21vn73.jpg?v=1789638153373',
+      '/media/products/sonic-f4-1.webp',
+      '/media/products/sonic-f4-2.webp',
+      '/media/products/sonic-f4-3.webp',
+      '/media/products/sonic-f4-4.webp',
     ],
     text: {
       vi: {
@@ -425,10 +424,10 @@ export const productContent: ProductContent[] = [
     warranty: '12',
     cutouts: [`${CUT}/uniq-c6-pro/uniq-c6-cutout.webp`, `${CUT}/uniq-c6-pro/uniq-c6-pro-2.webp`, `${CUT}/uniq-c6-pro/uniq-c6-pro-3.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/c6-1.png?v=1790391234960',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/artboard-1-9b694642-d8ba-493b-ae5d-4a487015a95b.jpg?v=1790391234960',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/artboard-4a.jpg?v=1790391234960',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/artboard-4-7601109d-e78d-4aee-8ebf-eb5464b7cf4d.jpg?v=1790391234960',
+      '/media/products/flow-c6-pro-1.webp',
+      '/media/products/flow-c6-pro-2.webp',
+      '/media/products/flow-c6-pro-3.webp',
+      '/media/products/flow-c6-pro-4.webp',
     ],
     text: {
       vi: {
@@ -467,10 +466,10 @@ export const productContent: ProductContent[] = [
     warranty: '12',
     cutouts: [`${CUT}/uniq-s9/uniq-s9-cutout.webp`, `${CUT}/uniq-s9/uniq-s9-2.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/82ef645bc733412b822a31908aa01ad0-tplv-o3syd03w52-origin-jpeg-jpeg.jpg?v=1792644262437',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/f59dbe0f42e94cfab1bd75bc931e4b9d-tplv-o3syd03w52-origin-jpeg-jpeg.jpg?v=1792644262437',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/106634edbf00416699bf44880c548d55-tplv-o3syd03w52-origin-jpeg-jpeg.jpg?v=1792644262437',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/6f44dd057b47404481c15d4694cd44ae-tplv-o3syd03w52-origin-jpeg-jpeg.jpg?v=1792644262437',
+      '/media/products/solar-s9-elite-1.webp',
+      '/media/products/solar-s9-elite-2.webp',
+      '/media/products/solar-s9-elite-3.webp',
+      '/media/products/solar-s9-elite-4.webp',
     ],
     text: {
       vi: {
@@ -513,9 +512,9 @@ export const productContent: ProductContent[] = [
     warranty: '12',
     cutouts: [`${CUT}/uniq-e7/uniq-e7-cutout.webp`, `${CUT}/uniq-e7/uniq-e7-2.webp`, `${CUT}/uniq-e7/uniq-e7-3.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/6-jpg-v-1751514411483.jpg?v=1792644228473',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/artboard-2-png-v-1751514421567.png?v=1792644228473',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/artboard-5-png-v-1751514428010.png?v=1792644228473',
+      '/media/products/solar-e7-1.webp',
+      '/media/products/solar-e7-2.webp',
+      '/media/products/solar-e7-3.webp',
     ],
     text: {
       vi: {
@@ -556,9 +555,9 @@ export const productContent: ProductContent[] = [
     warranty: '12',
     cutouts: [`${CUT}/uniq-m6/uniq-m6-cutout.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/artboard-1-94561419-3b49-4c6b-a451-553d351e0470-jpg-v-1696564010740.jpg?v=1791972970530',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/artboard-4-png-v-1696564013157.png?v=1791972970530',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/artboard-20-jpg-v-1696564027223.jpg?v=1791972970530',
+      '/media/products/joice-m6-1.webp',
+      '/media/products/joice-m6-2.webp',
+      '/media/products/joice-m6-3.webp',
     ],
     text: {
       vi: {
@@ -599,10 +598,9 @@ export const productContent: ProductContent[] = [
     warranty: 'none',
     cutouts: [`${CUT}/uniq-sunny/uniq-sunny-cutout.webp`],
     gallery: [
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/c48632b7a8c74ba8b45e9a70ed493aff-tplv-o3syd03w52-origin-jpeg-jpeg.jpg?v=1790406140320',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/491dfe1f59ad4ba9b7502d10bd665219-tplv-o3syd03w52-origin-jpeg-jpeg.jpg?v=1790406140320',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/ff0edb6384e8442692df03bebd7d23c3-tplv-o3syd03w52-origin-jpeg-jpeg.jpg?v=1790406140320',
-      'https://bizweb.dktcdn.net/thumb/1024x1024/100/363/179/products/1c45ca4bb19144fe860d3271d19df851-tplv-o3syd03w52-origin-jpeg-jpeg.jpg?v=1790406140320',
+      '/media/products/sunny-1.webp',
+      '/media/products/sunny-2.webp',
+      '/media/products/sunny-3.webp',
     ],
     text: {
       vi: {
