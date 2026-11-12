@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
-import { Globe } from 'lucide-react';
 
 import {
   getDomainProfile,
@@ -54,16 +53,16 @@ export function LanguageSwitcher() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm font-medium text-graphite transition-colors hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+        className="inline-flex h-9 min-w-9 items-center justify-center rounded-md px-2.5 text-[13px] font-medium text-graphite/70 transition-colors hover:bg-black/[0.04] hover:text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
         aria-expanded={isOpen}
+        aria-label={currentLang.label}
       >
-        <Globe size={16} />
-        <span className="hidden lg:inline-block uppercase">{currentLang.code}</span>
+        <span className="uppercase tracking-wide">{currentLang.code}</span>
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-36 rounded-md border border-border bg-pure-white shadow-lg z-50">
-          <div className="py-1">
+        <div className="absolute right-0 z-50 mt-2 w-40 overflow-hidden rounded-lg border border-black/[0.06] bg-pure-white shadow-[0_16px_40px_-12px_rgb(23_25_28/0.18)]">
+          <div className="p-1">
             {visibleLanguages.map((lang) => (
               <a
                 key={lang.code}
@@ -72,13 +71,14 @@ export function LanguageSwitcher() {
                 lang={lang.code}
                 onClick={() => savePreferredLanguage(lang.code)}
                 className={cn(
-                  'block w-full px-4 py-2 text-left text-sm transition-colors',
+                  'flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-[13px] transition-colors',
                   activeLanguage === lang.code
-                    ? 'bg-brand-red/10 text-brand-red font-medium'
-                    : 'text-graphite hover:bg-surface hover:text-brand-red',
+                    ? 'font-medium text-graphite'
+                    : 'text-graphite/70 hover:bg-surface hover:text-graphite',
                 )}
               >
                 {lang.label}
+                {activeLanguage === lang.code && <span aria-hidden="true" className="size-1.5 rounded-full bg-brand-red" />}
               </a>
             ))}
           </div>

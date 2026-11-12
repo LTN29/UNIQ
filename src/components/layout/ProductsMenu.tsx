@@ -27,7 +27,7 @@ export function ProductsMegaPanel({ id, onNavigate }: { id: string; onNavigate: 
   return (
     <div
       id={id}
-      className="absolute inset-x-0 top-full border-t border-border bg-pure-white shadow-[0_32px_64px_-32px_rgb(23_25_28/0.25)]"
+      className="absolute inset-x-0 top-full bg-pure-white shadow-[0_32px_64px_-32px_rgb(23_25_28/0.25)]"
     >
       <Container className="grid grid-cols-12 gap-10 py-10">
         <div className="col-span-9 grid grid-cols-3 gap-10">

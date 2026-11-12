@@ -169,15 +169,14 @@ export function ProductPage() {
                 className={cn('group flex flex-col lg:flex-row items-center gap-8 md:gap-12 lg:gap-20', index % 2 === 1 && 'lg:flex-row-reverse')}
               >
                 <div className="w-full lg:w-1/2">
-                  <div className="relative w-full overflow-hidden aspect-square bg-surface">
-                    <img
-                      src={product.gallery[index]}
-                      alt={`${text.name} – ${h.title}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
+                  {/* SIMI.vn photos are square or 3:4 and carry text, so show them whole, never cropped. */}
+                  <img
+                    src={product.gallery[index]}
+                    alt={`${text.name} – ${h.title}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="mx-auto block h-auto w-auto max-w-full max-h-[calc(100svh-7rem)] shadow-soft"
+                  />
                 </div>
                 <div className="w-full lg:w-1/2 flex flex-col">
                   <div className="flex items-center gap-4 mb-6">
@@ -208,8 +207,8 @@ export function ProductPage() {
           {extraPhotos.length > 0 && (
             <div className="mt-16 md:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-4">
               {extraPhotos.map((src) => (
-                <div key={src} className="aspect-square overflow-hidden bg-surface">
-                  <img src={src} alt={text.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <div key={src} className="aspect-[3/4] overflow-hidden bg-surface">
+                  <img src={src} alt={text.name} loading="lazy" decoding="async" className="w-full h-full object-contain" />
                 </div>
               ))}
             </div>

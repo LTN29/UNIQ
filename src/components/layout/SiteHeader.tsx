@@ -6,7 +6,6 @@ import { useGSAP } from '@gsap/react';
 import { useTranslation } from 'react-i18next';
 
 import { Container } from '@/components/ui/Container';
-import { IMAGES } from '@/constants/images';
 import { mainNavigation } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
@@ -110,44 +109,49 @@ export function SiteHeader() {
         // No backdrop-filter while a menu is open: it would make the fixed mobile
         // menu size itself to the header instead of the screen.
         isMobileMenuOpen || isProductsOpen
-          ? 'bg-pure-white border-b border-border py-3 shadow-sm'
+          ? 'bg-pure-white border-b border-black/[0.06] py-3'
           : isScrolled
-            ? 'bg-white/90 backdrop-blur-md border-b border-border py-3 shadow-sm'
-            : 'bg-transparent py-5',
+            ? 'bg-white/80 backdrop-blur-xl border-b border-black/[0.06] py-3'
+            : 'bg-transparent border-b border-transparent py-4 lg:py-5',
       )}
     >
       <Container
         as="nav"
         aria-label={t('nav.primaryLabel')}
-        className="flex items-center justify-between gap-6"
+        className="flex items-center justify-between gap-6 lg:grid lg:grid-cols-[1fr_auto_1fr]"
       >
-        <SiteLink
-          href="/"
-          className="flex items-center gap-2 relative z-50 transition-transform hover:scale-105"
-          aria-label={t('nav.homeLabel')}
-        >
-          <img src={IMAGES.logo} alt="UNIQ Logo" className="h-8 md:h-10 w-auto" />
+        <SiteLink href="/" className="relative z-50 inline-flex items-center justify-self-start" aria-label={t('nav.homeLabel')}>
+          <img
+            src={`${import.meta.env.BASE_URL}media/brand/uniq-wordmark.webp`}
+            alt="UNIQ"
+            width={77}
+            height={24}
+            className="h-[22px] w-auto lg:h-6"
+          />
         </SiteLink>
 
-        <div ref={navRef} className="hidden items-center gap-7 lg:flex">
-          {mainNavigation.map((item) =>
-            item.href === '/products' ? (
-              <div key={item.href} className="flex items-center" onMouseEnter={openProducts} onMouseLeave={closeProductsSoon}>
-                <SiteLink
-                  href={item.href}
-                  onClick={closeProducts}
-                  className={cn(
-                    'text-sm font-semibold transition-colors hover:text-brand-red relative group py-2',
-                    isProductsOpen ? 'text-brand-red' : 'text-graphite',
-                  )}
-                >
+        <div ref={navRef} className="hidden items-center gap-8 lg:flex">
+          {mainNavigation.map((item) => {
+            const active = item.href.startsWith('/') && !item.href.includes('#') && pathname.startsWith(item.href);
+            const linkClass = (on: boolean) =>
+              cn(
+                'group relative py-2 text-[13px] font-medium tracking-[0.01em] transition-colors duration-300',
+                on ? 'text-graphite' : 'text-graphite/70 hover:text-graphite',
+              );
+            const underline = (on: boolean) => (
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'absolute -bottom-px left-0 h-px w-full origin-left bg-brand-red transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100',
+                  on ? 'scale-x-100' : 'scale-x-0',
+                )}
+              />
+            );
+            return item.href === '/products' ? (
+              <div key={item.href} className="flex items-center gap-1" onMouseEnter={openProducts} onMouseLeave={closeProductsSoon}>
+                <SiteLink href={item.href} onClick={closeProducts} className={linkClass(active || isProductsOpen)}>
                   {t(item.label)}
-                  <span
-                    className={cn(
-                      'absolute bottom-1 left-0 h-[1px] bg-brand-red transition-all duration-300 group-hover:w-full group-focus-visible:w-full',
-                      isProductsOpen ? 'w-full' : 'w-0',
-                    )}
-                  />
+                  {underline(active || isProductsOpen)}
                 </SiteLink>
                 <button
                   type="button"
@@ -155,55 +159,52 @@ export function SiteHeader() {
                   aria-expanded={isProductsOpen}
                   aria-controls="products-menu"
                   aria-label={t('nav.productsMenu')}
-                  className="ml-0.5 inline-flex size-6 items-center justify-center rounded text-graphite hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+                  className="inline-flex size-5 items-center justify-center rounded text-graphite/50 transition-colors hover:text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
                 >
-                  <ChevronDown size={14} className={cn('transition-transform duration-300', isProductsOpen && 'rotate-180')} />
+                  <ChevronDown size={13} strokeWidth={1.75} className={cn('transition-transform duration-300', isProductsOpen && 'rotate-180')} />
                 </button>
                 {isProductsOpen && <ProductsMegaPanel id="products-menu" onNavigate={closeProducts} />}
               </div>
             ) : (
-              <SiteLink
-                key={item.href}
-                href={item.href}
-                className="text-sm font-semibold text-graphite transition-colors hover:text-brand-red relative group py-2"
-              >
+              <SiteLink key={item.href} href={item.href} className={linkClass(active)}>
                 {t(item.label)}
-                <span className="absolute bottom-1 left-0 w-0 h-[1px] bg-brand-red transition-all duration-300 group-hover:w-full group-focus-visible:w-full" />
+                {underline(active)}
               </SiteLink>
-            ),
-          )}
-
-          <div className="flex items-center gap-3 ml-2">
-            <LanguageSwitcher />
-            <a
-              href={siteConfig.warrantyLookupUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-9 items-center justify-center rounded-md border border-border px-4 text-sm font-medium text-graphite transition-colors hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
-            >
-              {t('nav.warranty')}
-            </a>
-            <SiteLink
-              href="/products"
-              className="inline-flex h-9 items-center justify-center rounded-md bg-brand-red px-4 text-sm font-medium text-pure-white transition-colors hover:bg-brand-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
-            >
-              {t('nav.explore')}
-            </SiteLink>
-          </div>
+            );
+          })}
         </div>
 
-        <div className="flex items-center gap-3 lg:hidden relative z-50">
+        <div className="hidden items-center justify-self-end gap-1 lg:flex">
+          <LanguageSwitcher />
+          <span aria-hidden="true" className="mx-2 h-4 w-px bg-black/10" />
+          <a
+            href={siteConfig.warrantyLookupUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-9 items-center rounded-md px-3 text-[13px] font-medium text-graphite/70 transition-colors hover:bg-black/[0.04] hover:text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+          >
+            {t('nav.warranty')}
+          </a>
+          <SiteLink
+            href="/products"
+            className="ml-2 inline-flex h-9 items-center rounded-md bg-graphite px-4 text-[13px] font-medium text-pure-white transition-colors duration-300 hover:bg-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
+          >
+            {t('nav.explore')}
+          </SiteLink>
+        </div>
+
+        <div className="relative z-50 flex items-center gap-1 lg:hidden">
           <LanguageSwitcher />
           <button
             ref={menuToggleRef}
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="inline-flex size-10 items-center justify-center rounded-md text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+            className="inline-flex size-10 items-center justify-center rounded-md text-graphite transition-colors hover:bg-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label={t(isMobileMenuOpen ? 'nav.menuClose' : 'nav.menuOpen')}
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
           </button>
         </div>
       </Container>
