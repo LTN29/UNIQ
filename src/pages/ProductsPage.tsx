@@ -93,7 +93,7 @@ export function ProductsPage() {
               <a
                 key={c}
                 href={`#${c}`}
-                className="inline-flex h-10 items-center rounded-full border border-graphite/15 px-4 text-sm font-medium text-graphite transition-colors duration-200 hover:border-graphite/40 hover:bg-surface"
+                className="inline-flex h-10 items-center rounded-sm border border-graphite/15 px-4 text-sm font-medium text-graphite transition-colors duration-200 hover:border-graphite/40 hover:bg-surface"
               >
                 {categories[c][lang]}
               </a>

@@ -75,7 +75,7 @@ export function LifestyleSection() {
 
         <div
           ref={visualRef}
-          className="w-full aspect-[4/3] md:aspect-[16/10] relative overflow-hidden rounded-xl md:rounded-none max-w-6xl mx-auto"
+          className="w-full aspect-[4/3] md:aspect-[2/1] relative overflow-hidden rounded-xl md:rounded-none max-w-6xl mx-auto"
         >
           <VisualPlaceholder
             variant="white"
@@ -86,7 +86,7 @@ export function LifestyleSection() {
             imageMode="cover"
             assetSpec={{
               type: 'lifestyle',
-              aspectRatio: '16/10',
+              aspectRatio: '2/1',
               composition: 'wide cinematic shot, negative space',
             }}
           />

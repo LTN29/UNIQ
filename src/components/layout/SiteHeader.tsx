@@ -200,7 +200,7 @@ export function SiteHeader() {
             ref={menuToggleRef}
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="inline-flex size-11 items-center justify-center rounded-full text-graphite transition-colors hover:bg-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+            className="inline-flex size-11 items-center justify-center rounded-sm text-graphite transition-colors hover:bg-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label={t(isMobileMenuOpen ? 'nav.menuClose' : 'nav.menuOpen')}
@@ -233,7 +233,7 @@ export function SiteHeader() {
                     aria-expanded={isMobileProductsOpen}
                     aria-controls="mobile-products-menu"
                     aria-label={t('nav.productsMenu')}
-                    className="inline-flex size-11 items-center justify-center rounded-full border border-border text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+                    className="inline-flex size-11 items-center justify-center rounded-sm border border-border text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
                   >
                     <ChevronDown size={20} className={cn('transition-transform duration-300', isMobileProductsOpen && 'rotate-180')} />
                   </button>

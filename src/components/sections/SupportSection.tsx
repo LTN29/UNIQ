@@ -88,7 +88,7 @@ export function SupportSection() {
                 <div className="mt-6 md:mt-0 pl-14 md:pl-0 flex md:justify-end md:w-1/6">
                   <span
                     aria-hidden="true"
-                    className="inline-flex size-11 items-center justify-center rounded-full border border-graphite/15 text-graphite transition-colors duration-200 group-hover:border-brand-red group-hover:bg-brand-red group-hover:text-pure-white"
+                    className="inline-flex size-11 items-center justify-center rounded-sm border border-graphite/15 text-graphite transition-colors duration-200 group-hover:border-brand-red group-hover:bg-brand-red group-hover:text-pure-white"
                   >
                     <ArrowUpRight className="size-5" strokeWidth={1.75} />
                   </span>

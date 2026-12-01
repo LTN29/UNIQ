@@ -56,7 +56,7 @@ export function ArticlePage() {
               {AUTHOR[lang]}
             </span>
           </div>
-          <h1 className="text-3xl leading-[1.25] md:text-4xl md:leading-[1.2] lg:text-5xl font-display font-semibold tracking-tight text-graphite mb-12">
+          <h1 className="text-3xl leading-[1.25] md:text-4xl md:leading-[1.2] font-display font-semibold tracking-tight text-graphite mb-12">
             {text.title}
           </h1>
         </article>

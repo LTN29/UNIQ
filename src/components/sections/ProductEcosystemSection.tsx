@@ -31,7 +31,7 @@ function LineupCard({ product, lang, featured }: { product: ProductContent; lang
       <SiteLink
         href={`/products/${product.slug}`}
         aria-label={text.name}
-        className={cn('relative block overflow-hidden bg-surface', featured ? 'aspect-square lg:aspect-auto lg:flex-1' : 'aspect-square')}
+        className={cn('relative block overflow-hidden bg-surface', featured ? 'aspect-square lg:aspect-auto lg:flex-1' : 'aspect-square lg:aspect-[4/3]')}
       >
         <span
           aria-hidden="true"
@@ -144,7 +144,7 @@ export function ProductEcosystemSection() {
               onClick={() => setFilter(f.id)}
               aria-pressed={filter === f.id}
               className={cn(
-                'inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite/40 focus-visible:ring-offset-2',
+                'inline-flex h-10 shrink-0 items-center gap-2 rounded-sm border px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite/40 focus-visible:ring-offset-2',
                 filter === f.id
                   ? 'border-graphite bg-graphite text-pure-white'
                   : 'border-graphite/15 text-graphite hover:border-graphite/40 hover:bg-surface',

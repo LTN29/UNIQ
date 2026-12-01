@@ -53,7 +53,7 @@ export function LanguageSwitcher() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex h-9 min-w-9 items-center justify-center rounded-full px-3 text-sm font-medium text-graphite/70 transition-colors hover:bg-black/[0.04] hover:text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+        className="inline-flex h-9 min-w-9 items-center justify-center rounded-sm px-3 text-sm font-medium text-graphite/70 transition-colors hover:bg-black/[0.04] hover:text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
         aria-expanded={isOpen}
         aria-label={currentLang.label}
       >

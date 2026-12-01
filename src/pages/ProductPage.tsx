@@ -309,7 +309,7 @@ export function ProductPage() {
                   {text.inBox.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border border-white/20 px-3.5 py-1.5 text-sm text-pure-white/90"
+                      className="rounded-sm border border-white/20 px-3.5 py-1.5 text-sm text-pure-white/90"
                     >
                       {item}
                     </li>

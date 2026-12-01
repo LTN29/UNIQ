@@ -9,7 +9,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
  * secondary = outline beside a primary, ghost = quiet header actions.
  */
 const BASE =
-  'group/btn inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium ' +
+  'group/btn inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm font-medium ' +
   'transition-[background-color,border-color,color] duration-200 ease-out ' +
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-graphite/40';
 

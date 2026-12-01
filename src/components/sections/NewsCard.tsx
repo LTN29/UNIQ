@@ -39,17 +39,15 @@ export function NewsCard({ post, large }: { post: PostContent; large?: boolean }
         <span aria-hidden="true" className="h-1 w-1 rounded-full bg-silver" />
         <time
           dateTime={post.published}
-          className="text-sm font-medium text-muted-foreground"
+          className="text-xs font-medium text-muted-foreground"
         >
           {formatDate(post.published, lang)}
         </time>
       </div>
       <h3
         className={cn(
-          'font-display font-semibold tracking-tight text-graphite transition-colors group-hover:text-brand-red',
-          large
-            ? 'text-2xl leading-[1.25] lg:text-3xl lg:leading-[1.2]'
-            : 'text-xl leading-[1.3] lg:text-2xl',
+          'text-graphite transition-colors group-hover:text-brand-red',
+          large ? 'type-story' : 'type-card',
         )}
       >
         {text.title}
