@@ -117,7 +117,7 @@ export function ProductEcosystemSection() {
   );
 
   return (
-    <section id="products" ref={sectionRef} className="py-20 md:py-28 lg:py-36 bg-pure-white scroll-mt-24">
+    <section id="products" ref={sectionRef} className="py-20 md:py-24 lg:py-28 bg-pure-white scroll-mt-24">
       <Container>
         <div className="mb-10 md:mb-12 flex justify-between items-end border-b border-border/50 pb-8">
           <h2

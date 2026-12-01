@@ -59,7 +59,7 @@ export function LifestyleSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="py-16 md:py-28 lg:py-40 bg-pure-white transition-colors duration-1000 scroll-mt-24"
+      className="py-20 md:py-24 lg:py-28 bg-pure-white transition-colors duration-1000 scroll-mt-24"
     >
       <Container>
         <div

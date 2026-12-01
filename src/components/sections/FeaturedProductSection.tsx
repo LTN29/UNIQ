@@ -108,7 +108,7 @@ export function FeaturedProductSection() {
     <section
       id="solutions"
       ref={sectionRef}
-      className="relative bg-surface border-t border-border/50 scroll-mt-24 pt-16 pb-20 md:pt-28 md:pb-32 lg:pt-32 lg:pb-40"
+      className="relative bg-surface border-t border-border/50 scroll-mt-24 py-20 md:py-24 lg:py-28"
     >
       <Container className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
         {/* Visual Column (CSS Sticky on Desktop) */}

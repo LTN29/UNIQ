@@ -73,7 +73,7 @@ export function TechnologySection() {
     <section
       id="technology"
       ref={sectionRef}
-      className="py-24 md:py-40 bg-black text-pure-white overflow-hidden relative scroll-mt-24 min-h-screen flex items-center"
+      className="py-20 md:py-24 lg:py-28 bg-black text-pure-white overflow-hidden relative scroll-mt-24 min-h-screen flex items-center"
     >
       <div className="absolute inset-0 z-0 flex justify-end items-center">
         <div

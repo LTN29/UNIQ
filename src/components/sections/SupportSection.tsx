@@ -45,7 +45,7 @@ export function SupportSection() {
     <section
       id="support"
       ref={sectionRef}
-      className="py-16 md:py-24 lg:py-32 bg-pure-white scroll-mt-24"
+      className="py-20 md:py-24 lg:py-28 bg-pure-white scroll-mt-24"
     >
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-20 lg:mb-24 gap-8">

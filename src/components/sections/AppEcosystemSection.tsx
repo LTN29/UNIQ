@@ -67,7 +67,7 @@ export function AppEcosystemSection() {
     <section
       id="app"
       ref={sectionRef}
-      className="py-24 md:py-32 bg-surface overflow-hidden scroll-mt-24"
+      className="py-20 md:py-24 lg:py-28 bg-surface overflow-hidden scroll-mt-24"
     >
       <Container className="grid lg:grid-cols-2 gap-16 items-center">
         <div>

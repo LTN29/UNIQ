@@ -63,14 +63,14 @@ html {
 }
 
 /*
- * Desktop scale: everything is sized in rem, so the root size scales the whole
- * page with the window height, like browser zoom. A 900px-tall window gets ~87%,
- * a full-HD window ~92%, and 1030px+ stays at 100%. Phones and tablets are not
- * affected.
+ * Wide-screen scale: everything is sized in rem, so the root size scales the whole
+ * page like browser zoom. Up to 1536px wide the page is at 100%; it then grows with
+ * the window width (112.5% at 1920px) up to 125% at 2304px+, so the layout keeps
+ * filling about three quarters of a large monitor. It never shrinks below 100%.
  */
-@media (min-width: 1024px) {
+@media (min-width: 1536px) {
   html {
-    font-size: clamp(87.5%, 1.55vh, 100%);
+    font-size: clamp(100%, 0.5208vw + 8px, 125%);
   }
 }
 
