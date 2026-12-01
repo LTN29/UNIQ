@@ -7,14 +7,6 @@ import '@fontsource/be-vietnam-pro/latin-500.css';
 import '@fontsource/be-vietnam-pro/vietnamese-500.css';
 import '@fontsource/be-vietnam-pro/latin-600.css';
 import '@fontsource/be-vietnam-pro/vietnamese-600.css';
-import '@fontsource/be-vietnam-pro/latin-700.css';
-import '@fontsource/be-vietnam-pro/vietnamese-700.css';
-import '@fontsource/be-vietnam-pro/latin-800.css';
-import '@fontsource/be-vietnam-pro/vietnamese-800.css';
-import '@fontsource/noto-serif/latin-400.css';
-import '@fontsource/noto-serif/vietnamese-400.css';
-import '@fontsource/noto-serif/latin-700.css';
-import '@fontsource/noto-serif/vietnamese-700.css';
 
 import { App } from '@/App';
 import '@/styles/globals.css';
@@ -27,9 +19,12 @@ const pathname = window.location.pathname.slice(base.length) || '/';
 const site = detectSite(window.location.hostname, pathname);
 i18n.changeLanguage(site.lang);
 
-// The prerendered HTML is replaced by the live app (same content, now interactive).
-ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
+// Prerendered pages are hydrated (the HTML stays, React attaches to it); the dev server renders from scratch.
+const rootElement = document.getElementById('root') as HTMLElement;
+const app = (
   <React.StrictMode>
     <App basename={`${base}${site.prefix}`} />
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+if (rootElement.hasChildNodes()) ReactDOM.hydrateRoot(rootElement, app);
+else ReactDOM.createRoot(rootElement).render(app);

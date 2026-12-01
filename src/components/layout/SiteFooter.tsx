@@ -8,6 +8,13 @@ import { siteConfig } from '@/config/site';
 export function SiteFooter() {
   const { t } = useTranslation();
   const legalDisclosureParts = t('footer.legalDisclosure').split('SIMI.vn');
+  const { contact, socialLinks } = siteConfig;
+  const socials: [string, string][] = [
+    ['Facebook', socialLinks.facebook],
+    ['YouTube', socialLinks.youtube],
+    ['TikTok', socialLinks.tiktok],
+    ['Instagram', socialLinks.instagram],
+  ];
 
   return (
     <footer className="bg-graphite text-silver py-16 md:py-20 border-t border-silver/10">
@@ -18,18 +25,50 @@ export function SiteFooter() {
               href="/"
               className="inline-block mb-6 transition-opacity hover:opacity-80"
             >
-              <span className="text-3xl font-display font-bold text-pure-white tracking-tight">
+              <span className="text-3xl font-display font-semibold text-pure-white tracking-tight">
                 UNIQ
               </span>
             </SiteLink>
             <p className="text-silver/70 max-w-sm text-sm leading-relaxed">
               {t('footer.desc')}
             </p>
+            <ul className="mt-8 flex flex-col gap-2 text-sm text-silver/70">
+              <li>
+                {t('footer.hotline')}:{' '}
+                <a href={contact.hotlineHref} className="font-medium text-pure-white hover:text-brand-red transition-colors">
+                  {contact.hotline}
+                </a>
+              </li>
+              <li>
+                {t('footer.email')}:{' '}
+                <a href={`mailto:${contact.email}`} className="font-medium text-pure-white hover:text-brand-red transition-colors">
+                  {contact.email}
+                </a>
+              </li>
+              <li>
+                <a href={contact.zaloUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-pure-white hover:text-brand-red transition-colors">
+                  {t('footer.zalo')}
+                </a>
+                <span className="text-silver/50"> · {t('footer.hours')}</span>
+              </li>
+            </ul>
+            <div className="mt-6">
+              <h4 className="sr-only">{t('footer.follow')}</h4>
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+                {socials.map(([label, href]) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" className="text-silver/70 hover:text-brand-red transition-colors">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {footerNavigation.map((group) => (
             <div key={group.title}>
-              <h4 className="text-pure-white font-semibold mb-6 uppercase tracking-widest text-xs">
+              <h4 className="text-pure-white font-semibold mb-6 text-xs">
                 {t(group.title)}
               </h4>
               <ul className="flex flex-col gap-4">
@@ -74,6 +113,13 @@ export function SiteFooter() {
             {siteConfig.legalEntity.address && <span>{t('footer.address')}: {siteConfig.legalEntity.address}</span>}
             {siteConfig.legalEntity.hotline && <span>{t('footer.hotline')}: {siteConfig.legalEntity.hotline}</span>}
             {siteConfig.legalEntity.email && <span>{t('footer.email')}: {siteConfig.legalEntity.email}</span>}
+          </div>
+          <div className="mt-2 mb-8 flex flex-col gap-2 text-xs text-silver/60 md:flex-row md:flex-wrap md:gap-x-6">
+            {contact.stores.map((store) => (
+              <span key={store.city}>
+                {t('footer.store', { city: t(`footer.${store.city}`) })}: {store.address}
+              </span>
+            ))}
           </div>
         </section>
 

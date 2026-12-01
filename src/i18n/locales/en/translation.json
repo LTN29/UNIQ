@@ -19,7 +19,7 @@
     "featured": "Featured"
   },
   "hero": {
-    "subtitle": "UNIQ // MODERN LIVING",
+    "subtitle": "UNIQ · Modern living",
     "title1": "Precision in",
     "title2": "function.",
     "title3": "Elegance in",
@@ -137,7 +137,13 @@
     "legal": "Legal",
     "privacy": "Privacy Policy",
     "terms": "Terms of Service",
-    "copyright": "© 2026 UNIQ. All rights reserved."
+    "copyright": "© 2026 UNIQ. All rights reserved.",
+    "zalo": "Chat on Zalo OA",
+    "storeHanoi": "Hanoi",
+    "storeHcm": "Ho Chi Minh City",
+    "follow": "Follow UNIQ",
+    "hours": "Zalo OA support 8:00–17:00 (GMT+7)",
+    "store": "{{city}} store"
   },
   "ecosystemSection": {
     "title1": "Ecosystem for ",
@@ -200,6 +206,8 @@
       "none": "No electronics, not covered by the electronic warranty"
     },
     "source": "Specifications from the official product pages on SIMI.vn.",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "replacedBy": "This model has been replaced by {{model}} at SIMI.vn.",
+    "seeSuccessor": "See {{model}}"
   }
 }

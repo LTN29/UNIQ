@@ -53,11 +53,11 @@ export function LanguageSwitcher() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex h-9 min-w-9 items-center justify-center rounded-md px-2.5 text-[13px] font-medium text-graphite/70 transition-colors hover:bg-black/[0.04] hover:text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+        className="inline-flex h-9 min-w-9 items-center justify-center rounded-full px-3 text-sm font-medium text-graphite/70 transition-colors hover:bg-black/[0.04] hover:text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
         aria-expanded={isOpen}
         aria-label={currentLang.label}
       >
-        <span className="uppercase tracking-wide">{currentLang.code}</span>
+        <span>{currentLang.code.toUpperCase()}</span>
       </button>
 
       {isOpen && (
@@ -71,7 +71,7 @@ export function LanguageSwitcher() {
                 lang={lang.code}
                 onClick={() => savePreferredLanguage(lang.code)}
                 className={cn(
-                  'flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-[13px] transition-colors',
+                  'flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm transition-colors',
                   activeLanguage === lang.code
                     ? 'font-medium text-graphite'
                     : 'text-graphite/70 hover:bg-surface hover:text-graphite',

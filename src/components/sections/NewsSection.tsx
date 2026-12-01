@@ -68,14 +68,14 @@ export function NewsSection() {
       className="py-16 md:py-24 lg:py-32 bg-pure-white scroll-mt-24"
     >
       <Container>
-        <div className="flex justify-between items-end mb-12 border-b border-border pb-6">
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-graphite">
+        <div className="flex justify-between items-end gap-6 mb-12 border-b border-border/50 pb-8">
+          <h2 className="type-display text-graphite">
             {t('newsSection.sectionTitle')}
           </h2>
           <ExploreLink href="/news">{t('pages.allNews')}</ExploreLink>
         </div>
 
-        <div ref={gridRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div ref={gridRef} className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
           {sortedPosts.slice(0, 3).map((post, i) => (
             <NewsCard key={post.slug} post={post} large={i === 0} />
           ))}

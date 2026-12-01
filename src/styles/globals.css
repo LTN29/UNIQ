@@ -39,13 +39,16 @@
   --color-silver-token: var(--color-silver);
   --color-dark-surface: var(--color-dark-surface-base);
 
-  /* Typography */
-  --font-ui: 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-display: 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-editorial:
-    'Noto Serif', ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
-  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  /*
+   * Typography: one family for the whole site, like the big appliance brands (Samsung One, LG EI,
+   * Dyson Futura). Be Vietnam Pro is drawn for Vietnamese first, so stacked marks (ế, ỡ, Ữ) sit
+   * cleanly at every weight. Hierarchy comes from size, weight (300/400/500/600/700) and grey.
+   */
+  --font-ui: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: var(--font-ui);
+  --font-display: var(--font-ui);
+  --font-editorial: var(--font-ui);
+  --font-mono: var(--font-ui);
 }
 
 *,
@@ -81,6 +84,7 @@ body {
   font-family: var(--font-body);
   font-synthesis: none;
   line-height: 1.6;
+  font-feature-settings: 'kern', 'liga', 'calt';
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -88,6 +92,70 @@ body {
 
 #root {
   min-height: 100vh;
+}
+
+/*
+ * Type roles. Every heading on the site uses one of these, so the same kind of text always has the
+ * same size, weight and line height. Line heights stay >= 1.15 so Vietnamese marks never touch.
+ */
+@layer components {
+  /* Section and page titles: one weight (600), one colour. */
+  .type-display {
+    @apply font-display text-3xl font-semibold leading-[1.2] tracking-tight md:text-4xl lg:text-5xl;
+  }
+  /* Titles of sub-sections on detail pages (specs, FAQ, related). */
+  .type-title {
+    @apply font-display text-2xl font-semibold leading-[1.25] tracking-tight md:text-3xl;
+  }
+  /* Feature stories (one big idea per block). */
+  .type-story {
+    @apply font-display text-2xl font-semibold leading-[1.2] tracking-tight md:text-3xl lg:text-4xl;
+  }
+  /* Names in numbered lists (technology, app, support). */
+  .type-item {
+    @apply font-display text-xl font-semibold leading-[1.3] md:text-2xl;
+  }
+  /* Product names on cards. */
+  .type-card {
+    @apply font-display text-xl font-semibold leading-[1.25] tracking-tight lg:text-2xl;
+  }
+  /* Small red label above a title. */
+  .type-eyebrow {
+    @apply text-sm font-medium text-brand-red;
+  }
+  /* 01, 02, 03 in lists: fixed width so the text after them lines up. */
+  .type-index {
+    @apply w-8 shrink-0 text-xs font-medium tabular-nums text-brand-red;
+  }
+}
+
+/*
+ * Line breaks: headings are balanced so their lines have similar lengths; paragraphs avoid a lone
+ * word on the last line. src/lib/typography.ts also glues the last two words of every text, for
+ * browsers without text-wrap support. Words are never hyphenated or split.
+ */
+h1,
+h2,
+h3,
+h4,
+.text-balance {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd,
+dt,
+blockquote,
+figcaption,
+td,
+th {
+  text-wrap: pretty;
+}
+
+body {
+  hyphens: manual;
+  overflow-wrap: break-word;
 }
 
 ::selection {
@@ -107,6 +175,11 @@ body {
   100% {
     transform: translateX(200%) skewX(-15deg);
   }
+}
+
+strong,
+b {
+  font-weight: 600;
 }
 
 a {
@@ -149,22 +222,28 @@ svg {
   }
 }
 
+@media (min-width: 768px) {
+  .article-body h2 {
+    font-size: 1.875rem;
+  }
+}
+
 /* Article body (news pages): same type scale and colours as the rest of the site. */
 .article-body {
   color: var(--color-muted-foreground);
   font-size: 1.125rem;
-  font-weight: 300;
-  line-height: 1.8;
+  font-weight: 400;
+  line-height: 1.75;
 }
 
 .article-body h2 {
   margin: 4rem 0 1.25rem;
   color: var(--color-foreground);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.5vw, 2rem);
-  font-weight: 700;
+  font-size: 1.5rem;
+  font-weight: 600;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .article-body h3 {
@@ -173,6 +252,7 @@ svg {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 600;
+  line-height: 1.3;
 }
 
 .article-body p {
@@ -212,7 +292,7 @@ svg {
   overflow-x: auto;
   margin: 0 0 1rem;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.5;
 }
@@ -228,10 +308,8 @@ svg {
 
 .article-body thead th {
   color: var(--color-brand-red);
-  font-family: var(--font-mono);
   font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .article-body tbody th {

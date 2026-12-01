@@ -5,6 +5,7 @@
  */
 import type { LanguageCode } from '@/i18n/domainLocale';
 import type { QA } from './products';
+import { noWidowDeep } from '@/lib/typography';
 import { postsVi } from './posts.vi';
 import { postsEn } from './posts.en';
 import { postsJa } from './posts.ja';
@@ -121,8 +122,14 @@ export function getPost(slug: string) {
   return postContent.find((p) => p.slug === slug);
 }
 
-export function postText(post: PostContent, lang: LanguageCode): PostText {
+/** Copy as written, for SEO metadata, JSON-LD and llms.txt. */
+export function postTextRaw(post: PostContent, lang: LanguageCode): PostText {
   return post.text[lang] ?? post.text.vi;
+}
+
+/** Copy for display: no lone word on the last line, in plain text and in the article HTML. */
+export function postText(post: PostContent, lang: LanguageCode): PostText {
+  return noWidowDeep(postTextRaw(post, lang), ['body']);
 }
 
 const LOCALE: Record<LanguageCode, string> = { vi: 'vi-VN', en: 'en-GB', ja: 'ja-JP' };

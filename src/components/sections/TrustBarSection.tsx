@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Sparkles, ShieldCheck, Headphones, Activity } from 'lucide-react';
+import { PencilRuler, ShieldCheck, Headphones, Activity } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { gsap } from '@/animations/gsap';
 import { useGSAP } from '@gsap/react';
@@ -7,7 +7,7 @@ import { Container } from '@/components/ui/Container';
 import { trustData } from '@/data';
 
 const iconMap: Record<string, React.ElementType> = {
-  sparkles: Sparkles,
+  sparkles: PencilRuler,
   'shield-check': ShieldCheck,
   headphones: Headphones,
   activity: Activity,
@@ -78,7 +78,6 @@ export function TrustBarSection() {
               <div key={item.id} className="flex flex-col items-center text-center gap-4">
                 <div className="w-10 h-10 flex items-center justify-center text-graphite relative">
                   {IconComponent && <IconComponent strokeWidth={1.5} size={28} />}
-                  <div className="absolute top-0 right-0 w-1.5 h-1.5 rounded-full bg-brand-red" />
                 </div>
                 <h3 className="text-sm font-semibold text-graphite">{t(item.title)}</h3>
               </div>

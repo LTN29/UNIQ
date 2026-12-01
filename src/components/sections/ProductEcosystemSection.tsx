@@ -17,6 +17,7 @@ import {
 } from '@/content/products';
 import { isLanguageCode, type LanguageCode } from '@/i18n/domainLocale';
 import { cn } from '@/lib/cn';
+import { noWidow } from '@/lib/typography';
 
 type Filter = 'all' | CategoryId;
 
@@ -35,14 +36,11 @@ function LineupCard({ product, lang, featured }: { product: ProductContent; lang
         <span
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute left-3 -bottom-3 font-display font-bold tracking-tighter text-black/5 leading-none whitespace-nowrap select-none',
+            'pointer-events-none absolute left-3 -bottom-3 font-display font-semibold tracking-tight text-black/5 leading-none whitespace-nowrap select-none',
             featured ? 'text-[11rem] lg:text-[14rem]' : 'text-[5.5rem] lg:text-[7rem]',
           )}
         >
           {modelMark(product.model)}
-        </span>
-        <span className="absolute left-4 top-4 z-10 font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
-          {categories[product.category][lang]}
         </span>
         <ProductStage
           srcs={product.cutouts}
@@ -52,20 +50,18 @@ function LineupCard({ product, lang, featured }: { product: ProductContent; lang
       </SiteLink>
       <h3
         className={cn(
-          'mt-4 font-display font-semibold tracking-tight text-graphite transition-colors duration-300 group-hover:text-brand-red',
-          featured ? 'text-3xl lg:text-4xl' : 'text-lg lg:text-xl',
+          'mt-4 transition-colors duration-300 group-hover:text-brand-red',
+          featured ? 'type-story text-graphite' : 'type-card text-graphite',
         )}
       >
-        <SiteLink href={`/products/${product.slug}`}>{product.model}</SiteLink>
+        <SiteLink href={`/products/${product.slug}`}>{noWidow(product.model)}</SiteLink>
       </h3>
       {value && (
-        <p className="mt-1 truncate font-mono text-[11px] tracking-wider uppercase text-brand-red">
+        <p className="mt-1.5 text-xs text-brand-red tabular-nums font-medium">
           {value} <span className="text-muted-foreground">· {label}</span>
         </p>
       )}
-      <p className={cn('mt-2 text-muted-foreground leading-relaxed font-light', featured ? 'text-base max-w-xl' : 'text-sm line-clamp-2')}>
-        {text.short}
-      </p>
+      {featured && <p className="mt-3 max-w-xl text-base text-muted-foreground leading-relaxed">{text.short}</p>}
     </article>
   );
 }
@@ -126,13 +122,13 @@ export function ProductEcosystemSection() {
         <div className="mb-10 md:mb-12 flex justify-between items-end border-b border-border/50 pb-8">
           <h2
             ref={headingRef}
-            className="text-4xl md:text-5xl lg:text-7xl font-editorial italic font-light text-graphite max-w-3xl leading-[1.1] tracking-tight"
+            className="type-display text-graphite max-w-3xl"
           >
             {t('ecosystemSection.title1')}{' '}
-            <span className="font-display not-italic font-bold tracking-tighter">{t('ecosystemSection.title2')}</span>
+            <span>{t('ecosystemSection.title2')}</span>
           </h2>
-          <div className="hidden lg:block text-brand-red font-mono text-sm tracking-widest uppercase mb-3">
-            Products // {pad(productContent.length)}
+          <div className="hidden lg:block type-eyebrow tabular-nums mb-3">
+            {t('pages.products')} · {pad(productContent.length)}
           </div>
         </div>
 
@@ -148,14 +144,14 @@ export function ProductEcosystemSection() {
               onClick={() => setFilter(f.id)}
               aria-pressed={filter === f.id}
               className={cn(
-                'inline-flex h-10 shrink-0 items-center gap-2 rounded-md border px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red',
+                'inline-flex h-10 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-graphite/40 focus-visible:ring-offset-2',
                 filter === f.id
                   ? 'border-graphite bg-graphite text-pure-white'
-                  : 'border-border text-graphite hover:border-brand-red hover:text-brand-red',
+                  : 'border-graphite/15 text-graphite hover:border-graphite/40 hover:bg-surface',
               )}
             >
               {f.label}
-              <span className={cn('font-mono text-[11px]', filter === f.id ? 'text-pure-white/60' : 'text-muted-foreground')}>
+              <span className={cn('text-xs tabular-nums font-medium', filter === f.id ? 'text-pure-white/60' : 'text-muted-foreground')}>
                 {pad(f.count)}
               </span>
             </button>

@@ -5,8 +5,8 @@
 import type { LanguageCode } from '@/i18n/domainLocale';
 import { canonicalUrl, htmlLang, INTERNATIONAL_ORIGIN, LANGS } from '@/i18n/site';
 import { siteConfig } from '@/config/site';
-import { categories, getProduct, productContent, productText } from '@/content/products';
-import { AUTHOR, getPost, postContent, postText, sortedPosts } from '@/content/posts';
+import { categories, getProduct, productContent, productTextRaw as productText } from '@/content/products';
+import { AUTHOR, getPost, postContent, postTextRaw as postText, sortedPosts } from '@/content/posts';
 import vi from '@/i18n/locales/vi/translation.json';
 import en from '@/i18n/locales/en/translation.json';
 import ja from '@/i18n/locales/ja/translation.json';
@@ -50,7 +50,15 @@ const organization = {
   '@id': `${INTERNATIONAL_ORIGIN}/#organization`,
   name: BRAND,
   url: INTERNATIONAL_ORIGIN,
-  sameAs: ['https://uniqvietnam.com'],
+  sameAs: ['https://uniqvietnam.com', ...Object.values(siteConfig.socialLinks)],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer service',
+    telephone: '+84849427333',
+    email: siteConfig.contact.email,
+    areaServed: 'VN',
+    availableLanguage: ['Vietnamese'],
+  },
   logo: LOGO,
   description: HOME.en.description,
   parentOrganization: { '@type': 'Organization', name: siteConfig.legalEntity.name, taxID: siteConfig.legalEntity.taxId },

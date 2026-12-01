@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { gsap } from '@/animations/gsap';
 import { useGSAP } from '@gsap/react';
 import { useTranslation } from 'react-i18next';
@@ -49,50 +50,47 @@ export function SupportSection() {
       <Container>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-20 lg:mb-24 gap-8">
           <div>
-            <h2 className="text-sm font-mono tracking-widest text-brand-red uppercase mb-6">
-              {t('supportSection.subtitle')}
-            </h2>
-            <p className="text-3xl md:text-4xl lg:text-5xl font-display font-light text-graphite leading-tight max-w-2xl">
+            <p className="type-eyebrow mb-6">{t('supportSection.subtitle')}</p>
+            <h2 className="type-display text-graphite max-w-3xl">
               {t('supportSection.title1')}
-              <span className="font-editorial italic">{t('supportSection.title2')}</span>
-            </p>
+              {t('supportSection.title2')}
+            </h2>
           </div>
         </div>
 
         <div ref={listRef} className="flex flex-col">
           {supportData.map((item, index) => {
-            const isFirst = index === 0;
             return (
               <a
                 key={item.id}
                 href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`group flex flex-col md:flex-row md:items-center justify-between py-10 md:py-12 border-t border-border/50 transition-colors duration-500 hover:bg-surface/50 ${index === supportData.length - 1 ? 'border-b' : ''}`}
               >
-                <div className="flex items-center gap-8 md:gap-16 mb-6 md:mb-0 md:w-1/2">
-                  <span className="font-mono text-sm text-muted-foreground w-8">
+                <div className="flex items-baseline gap-6 md:gap-8 mb-4 md:mb-0 md:w-1/2">
+                  <span className="type-index">
                     0{index + 1}
                   </span>
                   <h3
-                    className={`text-2xl md:text-3xl font-display font-medium transition-colors ${isFirst ? 'text-brand-red' : 'text-graphite group-hover:text-brand-red'}`}
+                    className="type-item text-graphite transition-colors group-hover:text-brand-red"
                   >
                     {t(item.title)}
                   </h3>
                 </div>
 
-                <div className="md:w-1/3 pr-8">
-                  <p className="text-muted-foreground font-light text-lg">
+                <div className="pl-14 md:pl-0 md:w-1/3 md:pr-8">
+                  <p className="text-muted-foreground text-base md:text-lg">
                     {t(item.description)}
                   </p>
                 </div>
 
-                <div className="mt-8 md:mt-0 flex justify-end md:w-1/6">
-                  <span className="relative overflow-hidden inline-block text-sm font-mono tracking-widest uppercase">
-                    <span className="block transition-transform duration-500 group-hover:-translate-y-full text-graphite/50">
-                      {t('supportSection.explore')}
-                    </span>
-                    <span className="absolute inset-0 block transition-transform duration-500 translate-y-full group-hover:translate-y-0 text-brand-red">
-                      {t('supportSection.explore')}
-                    </span>
+                <div className="mt-6 md:mt-0 pl-14 md:pl-0 flex md:justify-end md:w-1/6">
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-graphite/15 text-graphite transition-colors duration-200 group-hover:border-brand-red group-hover:bg-brand-red group-hover:text-pure-white"
+                  >
+                    <ArrowUpRight className="size-5" strokeWidth={1.75} />
                   </span>
                 </div>
               </a>

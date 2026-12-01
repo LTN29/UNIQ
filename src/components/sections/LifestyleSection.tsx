@@ -67,9 +67,7 @@ export function LifestyleSection() {
           className="max-w-4xl mx-auto text-center mb-12 md:mb-20 lg:mb-24 flex flex-col items-center"
         >
           <div className="w-12 h-[1px] bg-brand-red mb-10 opacity-50" />
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-editorial italic font-normal text-graphite leading-tight mb-8">
-            {t('introSection.title')}
-          </h2>
+          <h2 className="type-display text-graphite mb-8">{t('introSection.title')}</h2>
           <p className="max-w-2xl text-lg text-muted-foreground leading-relaxed">
             {t('introSection.text')}
           </p>
@@ -84,6 +82,7 @@ export function LifestyleSection() {
             label="UNIQ Space"
             className="w-full h-full border-none rounded-none"
             src={IMAGES.lifestyleHero}
+            sizes="(min-width: 1280px) 1152px, 100vw"
             imageMode="cover"
             assetSpec={{
               type: 'lifestyle',

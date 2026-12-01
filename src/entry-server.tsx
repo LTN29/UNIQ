@@ -9,8 +9,9 @@ import type { LanguageCode } from '@/i18n/domainLocale';
 
 export { buildHead, allPaths } from '@/seo/head';
 export { renderHeadTags } from '@/seo/render-head';
-export { productContent, productText } from '@/content/products';
-export { postContent, postText } from '@/content/posts';
+// Raw copy for llms.txt (no non-breaking spaces in plain-text output).
+export { productContent, productTextRaw as productText } from '@/content/products';
+export { postContent, postTextRaw as postText } from '@/content/posts';
 export { canonicalUrl, LANGS, htmlLang } from '@/i18n/site';
 
 /** Renders one page (path without language prefix) to HTML, waiting for lazy sections. */

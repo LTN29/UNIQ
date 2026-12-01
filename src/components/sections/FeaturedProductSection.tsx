@@ -115,13 +115,11 @@ export function FeaturedProductSection() {
         <div className="lg:col-span-5 lg:sticky lg:top-32 flex flex-col justify-start z-10 h-auto lg:h-[calc(100vh-12rem)] pb-12 lg:pb-0">
           <h2
             ref={headingRef}
-            className="text-4xl md:text-5xl lg:text-6xl font-editorial italic font-light text-graphite leading-[1.1] tracking-tight mb-12 w-full lg:w-[180%] shrink-0 relative z-30"
+            className="type-display text-graphite mb-12 w-full lg:w-[180%] shrink-0 relative z-30"
           >
             {t('featured.title1')}
             <br />
-            <span className="font-display not-italic font-bold tracking-tighter">
-              {t('featured.title2')}
-            </span>
+            <span>{t('featured.title2')}</span>
             {t('featured.title3')}
           </h2>
 
@@ -137,6 +135,7 @@ export function FeaturedProductSection() {
                     label="Macro Detail"
                     className="w-full h-full border-none rounded-none"
                     src={IMAGES.featuredScroll[activeIndex]}
+                    sizes="(min-width: 1024px) 30vw, 100vw"
                     imageMode="contain"
                     assetSpec={{
                       type: 'product',
@@ -160,15 +159,13 @@ export function FeaturedProductSection() {
               <div className="max-w-lg lg:ml-auto bg-surface/90 backdrop-blur-md p-8 lg:p-0 lg:bg-transparent lg:backdrop-blur-none border border-border/50 lg:border-none">
                 <div className="flex items-center gap-4 mb-8">
                   <div className="w-8 h-[1px] bg-brand-red"></div>
-                  <span className="text-brand-red font-mono font-medium text-xs tracking-widest uppercase">
-                    0{index + 1} // 03
+                  <span className="text-brand-red font-medium text-xs tabular-nums">
+                    0{index + 1} / 03
                   </span>
                 </div>
 
-                <h3 className="text-3xl lg:text-5xl font-display font-semibold tracking-tight text-graphite mb-6 leading-tight">
-                  {t(feature.title)}
-                </h3>
-                <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed font-light">
+                <h3 className="type-story text-graphite mb-6">{t(feature.title)}</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   {t(feature.description)}
                 </p>
 

@@ -20,12 +20,25 @@ export const siteConfig = {
     taxId: '0109843713',
     // TODO: populate these from approved company data; do not guess.
     address: null as string | null,
-    hotline: null as string | null,
-    email: null as string | null,
+    // Customer care published on SIMI.vn.
+    hotline: '0849 427 333' as string | null,
+    email: 'support@simigo.vn' as string | null,
+  },
+  /** Contact and stores as published on SIMI.vn. */
+  contact: {
+    hotline: '0849 427 333',
+    hotlineHref: 'tel:0849427333',
+    email: 'support@simigo.vn',
+    zaloUrl: 'https://zalo.me/4474186527537256538',
+    stores: [
+      { city: 'storeHanoi', address: '127 Nguyễn Chí Thanh, Láng, Hà Nội' },
+      { city: 'storeHcm', address: '347/50 Lê Văn Thọ, Thông Tây Hội, Hồ Chí Minh' },
+    ],
   },
   socialLinks: {
-    facebook: null,
-    youtube: null,
-    tiktok: null,
+    facebook: 'https://www.facebook.com/share/1PnxXQezmN/',
+    youtube: 'https://www.youtube.com/@uniq.vietnam.official',
+    tiktok: 'https://www.tiktok.com/@uniq.vietnam',
+    instagram: 'https://www.instagram.com/uniqvietnam.official',
   },
 } as const;

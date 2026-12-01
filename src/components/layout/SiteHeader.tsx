@@ -11,6 +11,7 @@ import { siteConfig } from '@/config/site';
 import { useLockBodyScroll } from '@/hooks/useLockBodyScroll';
 import { cn } from '@/lib/cn';
 import { SiteLink } from '@/components/ui/SiteLink';
+import { buttonClass } from '@/components/ui/button-styles';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 import { MobileProductsList, ProductsMegaPanel } from './ProductsMenu';
 
@@ -135,7 +136,7 @@ export function SiteHeader() {
             const active = item.href.startsWith('/') && !item.href.includes('#') && pathname.startsWith(item.href);
             const linkClass = (on: boolean) =>
               cn(
-                'group relative py-2 text-[13px] font-medium tracking-[0.01em] transition-colors duration-300',
+                'group relative py-2 text-sm font-medium transition-colors duration-300',
                 on ? 'text-graphite' : 'text-graphite/70 hover:text-graphite',
               );
             const underline = (on: boolean) => (
@@ -181,13 +182,13 @@ export function SiteHeader() {
             href={siteConfig.warrantyLookupUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-9 items-center rounded-md px-3 text-[13px] font-medium text-graphite/70 transition-colors hover:bg-black/[0.04] hover:text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+            className={buttonClass('ghost', 'sm', 'px-3')}
           >
             {t('nav.warranty')}
           </a>
           <SiteLink
             href="/products"
-            className="ml-2 inline-flex h-9 items-center rounded-md bg-graphite px-4 text-[13px] font-medium text-pure-white transition-colors duration-300 hover:bg-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
+            className={buttonClass('primary', 'sm', 'ml-2')}
           >
             {t('nav.explore')}
           </SiteLink>
@@ -199,7 +200,7 @@ export function SiteHeader() {
             ref={menuToggleRef}
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="inline-flex size-10 items-center justify-center rounded-md text-graphite transition-colors hover:bg-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+            className="inline-flex size-11 items-center justify-center rounded-full text-graphite transition-colors hover:bg-black/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-menu"
             aria-label={t(isMobileMenuOpen ? 'nav.menuClose' : 'nav.menuOpen')}
@@ -232,7 +233,7 @@ export function SiteHeader() {
                     aria-expanded={isMobileProductsOpen}
                     aria-controls="mobile-products-menu"
                     aria-label={t('nav.productsMenu')}
-                    className="inline-flex size-10 items-center justify-center rounded-md border border-border text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+                    className="inline-flex size-11 items-center justify-center rounded-full border border-border text-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
                   >
                     <ChevronDown size={20} className={cn('transition-transform duration-300', isMobileProductsOpen && 'rotate-180')} />
                   </button>
@@ -255,20 +256,20 @@ export function SiteHeader() {
               </SiteLink>
             ),
           )}
-          <div className="flex flex-col gap-4 mt-8 pb-10">
+          <div className="flex flex-col gap-3 mt-8 pb-10">
             <a
               href={siteConfig.warrantyLookupUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="inline-flex h-12 items-center justify-center rounded-md border border-border px-4 text-base font-medium text-graphite transition-colors hover:border-brand-red hover:text-brand-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+              className={buttonClass('secondary', 'lg', 'w-full')}
             >
               {t('nav.warranty')}
             </a>
             <SiteLink
               href="/products"
               onClick={() => setIsMobileMenuOpen(false)}
-              className="inline-flex h-12 items-center justify-center rounded-md bg-brand-red px-4 text-base font-medium text-pure-white transition-colors hover:bg-brand-red-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+              className={buttonClass('primary', 'lg', 'w-full')}
             >
               {t('nav.explore')}
             </SiteLink>

@@ -2,7 +2,7 @@ import { SiteLink } from './SiteLink';
 
 export function Breadcrumbs({ items }: { items: { label: string; href?: string }[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-10 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+    <nav aria-label="Breadcrumb" className="mb-10 text-xs text-muted-foreground tabular-nums font-medium">
       <ol className="flex flex-wrap items-center gap-2">
         {items.map((item, i) => (
           <li key={item.label} className="flex items-center gap-2">

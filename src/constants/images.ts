@@ -2,21 +2,21 @@ export const SUPABASE_BASE = '/api-images';
 
 export const IMAGES = {
   // Global & Brand
-  logo: `${SUPABASE_BASE}/uniq-logo---circle-with-color.webp`,
+  logo: '/media/site/logo-circle.webp',
 
   // Hero & Lifestyle Sections
-  bannerLight: `${SUPABASE_BASE}/bannerlight.webp`,
+  bannerLight: '/media/site/hero-banner.webp',
   bannerDark: `${SUPABASE_BASE}/bannerdark.webp`,
-  lifestyleHero: `${SUPABASE_BASE}/walllogoseries12.webp`,
+  lifestyleHero: '/media/site/lifestyle.webp',
 
   // Technology Section
-  motor: `${SUPABASE_BASE}/motor.webp`,
+  motor: '/media/site/motor.webp',
 
   // Featured Product Scroll Section
   featuredScroll: [
-    `${SUPABASE_BASE}/scoll1.webp`,
-    `${SUPABASE_BASE}/scoll2.webp`,
-    `${SUPABASE_BASE}/scoll3.webp`,
+    '/media/site/featured-1.webp',
+    '/media/site/featured-2.webp',
+    '/media/site/featured-3.webp',
   ],
 
   // News Section

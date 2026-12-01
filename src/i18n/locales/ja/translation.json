@@ -19,7 +19,7 @@
     "featured": "注目"
   },
   "hero": {
-    "subtitle": "UNIQ // モダンリビング",
+    "subtitle": "UNIQ · モダンリビング",
     "title1": "機能に",
     "title2": "精度を。",
     "title3": "すべての空間に",
@@ -138,7 +138,13 @@
     "legal": "法的",
     "privacy": "プライバシーポリシー",
     "terms": "利用規約",
-    "copyright": "© 2026 UNIQ. 無断複写・転載を禁じます。"
+    "copyright": "© 2026 UNIQ. 無断複写・転載を禁じます。",
+    "zalo": "Zalo OAでチャット",
+    "storeHanoi": "ハノイ",
+    "storeHcm": "ホーチミン市",
+    "follow": "UNIQをフォロー",
+    "hours": "Zalo OAサポート 8:00〜17:00（ベトナム時間）",
+    "store": "{{city}}店"
   },
   "ecosystemSection": {
     "title1": "のためのエコシステム ",
@@ -201,6 +207,8 @@
       "none": "電子部品がないため電子保証の対象外です"
     },
     "source": "仕様はSIMI.vnの公式製品ページによります。",
-    "notFound": "ページが見つかりません"
+    "notFound": "ページが見つかりません",
+    "replacedBy": "このモデルはSIMI.vnで{{model}}に置き換わりました。",
+    "seeSuccessor": "{{model}}を見る"
   }
 }

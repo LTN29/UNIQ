@@ -1,11 +1,26 @@
-import { useRef } from 'react';
+import { Fragment, useRef } from 'react';
 import { gsap } from '@/animations/gsap';
 import { useGSAP } from '@gsap/react';
 import { useTranslation } from 'react-i18next';
+import { Button } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
+import { ExploreLink } from '@/components/ui/ExploreLink';
+import { SiteLink } from '@/components/ui/SiteLink';
 import { VisualPlaceholder } from '@/components/ui/VisualPlaceholder';
 import { IMAGES } from '@/constants/images';
 
+/** The three appliances in the hero photo, left to right. */
+const PICTURED = [
+  { slug: 'falcon-q5', model: 'Falcon Q5' },
+  { slug: 'flow-c6-pro', model: 'Flow C6 Pro' },
+  { slug: 'vortex-x5', model: 'Vortex X5' },
+];
+
+/**
+ * Hero in the manner of Japanese appliance brands (Balmuda, Muji, Panasonic Design): the product photo
+ * leads, the copy is small with generous line spacing and sits low beside it, a vertical label marks the
+ * page edge, and the photo carries a numbered caption naming what is shown.
+ */
 export function HeroSection() {
   const { t } = useTranslation();
   const sectionRef = useRef<HTMLElement>(null);
@@ -17,74 +32,34 @@ export function HeroSection() {
       const mm = gsap.matchMedia();
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-        // Elegant line-by-line reveal for heading
-        if (textLinesRef.current) {
-          const lines = textLinesRef.current.querySelectorAll('.overflow-hidden > *');
-          tl.fromTo(
-            lines,
-            { y: '120%', rotate: 2 },
-            {
-              y: '0%',
-              rotate: 0,
-              duration: 1.4,
-              stagger: 0.15,
-              delay: 0.2,
-            },
-          );
-        }
-
-        // Image mask reveal
+        // Photo first: a slow, quiet reveal from the bottom.
         tl.fromTo(
           visualRef.current,
           { clipPath: 'inset(100% 0% 0% 0%)' },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 1.6,
-            ease: 'expo.inOut',
-          },
-          '-=1.2',
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' },
         );
-
-        // Subtle Image Parallax inside the mask
         const img = visualRef.current?.querySelector('.visual-inner');
         if (img) {
           tl.fromTo(
             img,
-            { scale: 1.1, y: 20 },
-            {
-              scale: 1,
-              y: 0,
-              duration: 1.6,
-              ease: 'expo.out',
-            },
-            '-=1.6',
+            { scale: 1.06 },
+            { scale: 1, duration: 1.6, ease: 'expo.out' },
+            '-=1.4',
           );
         }
 
-        // Parallax scroll for the whole visual
-        gsap.to(visualRef.current, {
-          y: 60,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-
-        // Parallax scroll for text
-        gsap.to(textLinesRef.current, {
-          y: -40,
-          opacity: 0.2,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
+        // Then the copy, line by line, without rotation.
+        if (textLinesRef.current) {
+          const lines = textLinesRef.current.querySelectorAll('.reveal > *');
+          tl.fromTo(
+            lines,
+            { y: '100%', opacity: 0 },
+            { y: '0%', opacity: 1, duration: 1, stagger: 0.08 },
+            '-=0.9',
+          );
+        }
       });
 
       return () => mm.revert();
@@ -96,91 +71,90 @@ export function HeroSection() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative pt-32 pb-24 md:pt-48 md:pb-40 overflow-hidden bg-pure-white scroll-mt-24 border-b border-border/50"
+      className="relative overflow-hidden border-b border-border/50 bg-pure-white pt-24 pb-16 md:pt-32 md:pb-24 lg:pt-36 lg:pb-28 scroll-mt-24"
     >
-      <Container className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        <div
-          ref={textLinesRef}
-          className="lg:col-span-6 relative z-20 flex flex-col justify-center"
-        >
-          <div className="overflow-hidden mb-8">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-graphite/50 font-mono inline-block">
-              {t('hero.subtitle')}
-            </p>
+      {/* Vertical label at the page edge (tategaki), desktop only. */}
+      <p
+        aria-hidden="true"
+        className="pointer-events-none absolute left-6 top-36 hidden text-xs font-medium text-muted-foreground [writing-mode:vertical-rl] xl:block"
+      >
+        {t('hero.subtitle')}
+      </p>
+
+      <Container className="grid items-end gap-10 lg:grid-cols-12 lg:gap-8">
+        {/* Photo: first on phones, the larger part on desktop. */}
+        <figure className="order-first lg:order-last lg:col-span-7">
+          <div
+            ref={visualRef}
+            className="relative aspect-[16/9] w-full overflow-hidden bg-surface"
+          >
+            <div className="visual-inner h-full w-full">
+              <VisualPlaceholder
+                variant="white"
+                label="UNIQ Falcon Q5, Flow C6 Pro, Vortex X5"
+                className="h-full w-full rounded-none border-none"
+                src={IMAGES.bannerLight}
+                sizes="(min-width: 1024px) 58vw, 100vw"
+                priority
+                imageMode="cover"
+                assetSpec={{
+                  type: 'studio',
+                  aspectRatio: '16/9',
+                  composition: 'premium minimalist studio shot',
+                }}
+              />
+            </div>
+          </div>
+          <figcaption className="mt-4 flex items-center gap-4 text-xs text-muted-foreground">
+            <span className="type-index w-auto">01</span>
+            <span aria-hidden="true" className="h-px w-8 bg-brand-red" />
+            <span>
+              {PICTURED.map((p, i) => (
+                <Fragment key={p.slug}>
+                  {i > 0 && <span aria-hidden="true"> · </span>}
+                  <SiteLink
+                    href={`/products/${p.slug}`}
+                    className="transition-colors hover:text-graphite"
+                  >
+                    {p.model}
+                  </SiteLink>
+                </Fragment>
+              ))}
+            </span>
+          </figcaption>
+        </figure>
+
+        {/* Copy: small, airy, aligned to the bottom of the photo. */}
+        <div ref={textLinesRef} className="relative z-10 lg:col-span-5 lg:pb-10 lg:pr-8">
+          <div className="reveal mb-6 overflow-hidden xl:hidden">
+            <p className="type-eyebrow">{t('hero.subtitle')}</p>
           </div>
 
-          <h1 className="text-5xl md:text-6xl lg:text-[4.5rem] font-display font-semibold text-graphite leading-[1.1] tracking-tight mb-10 relative z-30">
-            <div className="overflow-hidden pb-4 -mb-4">
-              <span className="block">{t('hero.title1')}</span>
-            </div>
-            <div className="overflow-hidden pb-4 -mb-4">
-              <span className="block font-editorial font-light italic text-graphite/90">
-                {t('hero.title2')}
+          <h1 className="font-display text-3xl font-semibold leading-[1.45] text-graphite md:text-4xl lg:text-[2.5rem]">
+            <span className="reveal block overflow-hidden">
+              <span className="block">
+                {t('hero.title1')} {t('hero.title2')}
               </span>
-            </div>
-            <div className="overflow-hidden pb-4 -mb-4 mt-2">
-              <span className="block">{t('hero.title3')}</span>
-            </div>
-            <div className="overflow-hidden pb-4 -mb-4">
-              <span className="block font-editorial font-light italic text-graphite/90">
-                {t('hero.title4')}
+            </span>
+            <span className="reveal block overflow-hidden">
+              <span className="block">
+                {t('hero.title3')} {t('hero.title4')}
               </span>
-            </div>
+            </span>
           </h1>
 
-          <div className="overflow-hidden mb-12">
-            <p className="text-xl text-muted-foreground font-light max-w-md leading-relaxed">
+          <div className="reveal mt-6 overflow-hidden md:mt-8">
+            <p className="max-w-sm text-base leading-[1.9] text-muted-foreground">
               {t('hero.description')}
             </p>
           </div>
 
-          <div className="overflow-hidden">
-            <div className="flex flex-wrap gap-8 items-center">
-              <a
-                href="#products"
-                className="group inline-flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-graphite"
-              >
-                <span className="relative overflow-hidden">
-                  <span className="block transition-transform duration-500 group-hover:-translate-y-full">
-                    {t('hero.explore')}
-                  </span>
-                  <span className="absolute inset-0 block transition-transform duration-500 translate-y-full group-hover:translate-y-0 text-brand-red">
-                    {t('hero.explore')}
-                  </span>
-                </span>
-                <span className="w-12 h-[1px] bg-graphite group-hover:bg-brand-red transition-colors duration-300 group-hover:w-16" />
-              </a>
-
-              <a
-                href="#technology"
-                className="group inline-flex items-center gap-4 font-mono text-xs uppercase tracking-widest text-muted-foreground"
-              >
-                <span className="transition-colors duration-300 group-hover:text-graphite">
-                  {t('hero.tech')}
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="lg:col-span-6 relative mt-12 lg:mt-0">
-          <div
-            ref={visualRef}
-            className="relative z-10 w-full aspect-[1744/902] overflow-hidden bg-surface"
-          >
-            <div className="visual-inner w-full h-full">
-              <VisualPlaceholder
-                variant="white"
-                label="Hero Exhibition"
-                className="w-full h-full border-none rounded-none"
-                src={IMAGES.bannerLight}
-                imageMode="cover"
-                assetSpec={{
-                  type: 'studio',
-                  aspectRatio: '1744/902',
-                  composition: 'premium minimalist studio shot',
-                }}
-              />
+          <div className="reveal mt-8 overflow-hidden md:mt-10">
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+              <Button href="#products" size="lg" arrow>
+                {t('hero.explore')}
+              </Button>
+              <ExploreLink href="#technology">{t('hero.tech')}</ExploreLink>
             </div>
           </div>
         </div>

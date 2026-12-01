@@ -9,12 +9,12 @@ export function NewsPage() {
   const { t } = useTranslation();
 
   return (
-    <main className="flex-1 pt-28 md:pt-36 lg:pt-32 pb-20 md:pb-28 bg-pure-white">
+    <main className="flex-1 pt-28 lg:pt-32 pb-20 md:pb-28 bg-pure-white">
       <Container>
         <Breadcrumbs items={[{ label: t('pages.home'), href: '/' }, { label: t('pages.news') }]} />
-        <EditorialHeading as="h1" light={t('pages.newsTitle1')} bold={t('pages.newsTitle2')} label={`Journal // ${String(sortedPosts.length).padStart(2, '0')}`} />
-        <p className="mt-10 mb-16 text-lg text-muted-foreground leading-relaxed font-light max-w-2xl">{t('pages.newsIntro')}</p>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <EditorialHeading as="h1" light={t('pages.newsTitle1')} bold={t('pages.newsTitle2')} label={`${t('pages.news')} · ${String(sortedPosts.length).padStart(2, '0')}`} />
+        <p className="mt-10 mb-16 text-lg text-muted-foreground leading-relaxed max-w-2xl">{t('pages.newsIntro')}</p>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
           {sortedPosts.map((post, i) => (
             <NewsCard key={post.slug} post={post} large={i === 0} />
           ))}

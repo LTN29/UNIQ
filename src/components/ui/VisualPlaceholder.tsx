@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { cn } from '@/lib/cn';
+import { img, PRIORITY } from '@/lib/img';
 import { AssetSpecification } from '@/types/asset';
 
 interface VisualPlaceholderProps {
@@ -11,6 +12,10 @@ interface VisualPlaceholderProps {
   srcs?: string[];
   alt?: string;
   imageMode?: 'contain' | 'cover';
+  /** Slot width for srcset, e.g. '(min-width: 1024px) 25vw, 50vw'. */
+  sizes?: string;
+  /** Above-the-fold picture: fetch it first. */
+  priority?: boolean;
 }
 
 export function VisualPlaceholder({
@@ -22,9 +27,13 @@ export function VisualPlaceholder({
   srcs,
   alt,
   imageMode = 'contain',
+  sizes = '100vw',
+  priority = false,
   ...props
 }: VisualPlaceholderProps) {
   const [activeFrame, setActiveFrame] = useState(0);
+  // Other angles are fetched on the first hover only.
+  const [armed, setArmed] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const isHoveredRef = useRef(false);
 
@@ -47,6 +56,7 @@ export function VisualPlaceholder({
 
   const handleMouseEnter = () => {
     isHoveredRef.current = true;
+    setArmed(true);
   };
 
   const handleMouseLeave = () => {
@@ -76,19 +86,23 @@ export function VisualPlaceholder({
         onMouseLeave={handleMouseLeave}
         {...props}
       >
-        {srcs.map((imageSrc, index) => (
-          <img
-            key={imageSrc}
-            src={imageSrc}
-            alt={alt || label}
-            loading="lazy"
-            className={cn(
-              'absolute inset-0 w-full h-full transition-opacity duration-150 ease-out',
-              imageClasses,
-              index === activeFrame ? 'opacity-100 z-10 scale-105' : 'opacity-0 z-0',
-            )}
-          />
-        ))}
+        {srcs.map(
+          (imageSrc, index) =>
+            (armed || index === activeFrame) && (
+              <img
+                key={imageSrc}
+                {...img(imageSrc, sizes)}
+                {...(priority && index === 0 ? PRIORITY : { loading: 'lazy' })}
+                decoding="async"
+                alt={alt || label}
+                className={cn(
+                  'absolute inset-0 w-full h-full transition-opacity duration-150 ease-out',
+                  imageClasses,
+                  index === activeFrame ? 'opacity-100 z-10 scale-105' : 'opacity-0 z-0',
+                )}
+              />
+            ),
+        )}
       </div>
     );
   }
@@ -104,9 +118,10 @@ export function VisualPlaceholder({
         {...props}
       >
         <img
-          src={src}
+          {...img(src, sizes)}
+          {...(priority ? PRIORITY : { loading: 'lazy' })}
+          decoding="async"
           alt={alt || label}
-          loading="lazy"
           className={cn('w-full h-full', imageClasses)}
         />
       </div>
@@ -122,9 +137,7 @@ export function VisualPlaceholder({
       )}
       {...props}
     >
-      <span className="text-sm font-medium tracking-wide uppercase text-center px-4">
-        {label}
-      </span>
+      <span className="text-sm font-medium text-center px-4">{label}</span>
     </div>
   );
 }

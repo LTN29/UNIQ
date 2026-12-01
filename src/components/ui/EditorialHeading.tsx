@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-/** The site's section title: light italic serif, then a bold sans word (as on the home page). */
+/** The site's section title: a light line, then a bold word, in the one site font. */
 export function EditorialHeading({
   as: Tag = 'h2',
   light,
@@ -17,17 +17,17 @@ export function EditorialHeading({
 }) {
   return (
     <div className={cn('flex justify-between items-end gap-6 border-b border-border/50 pb-8', className)}>
-      <Tag className="text-4xl md:text-5xl lg:text-6xl font-editorial italic font-light text-graphite max-w-4xl leading-[1.1] tracking-tight">
+      <Tag className="type-display text-graphite max-w-4xl">
         {light}
         {bold && (
           <>
             {' '}
-            <span className="font-display not-italic font-bold tracking-tighter">{bold}</span>
+            <span>{bold}</span>
           </>
         )}
       </Tag>
       {label && (
-        <div className="hidden lg:block shrink-0 text-brand-red font-mono text-sm tracking-widest uppercase mb-3">
+        <div className="hidden lg:block shrink-0 type-eyebrow tabular-nums mb-3">
           {label}
         </div>
       )}

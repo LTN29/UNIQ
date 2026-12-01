@@ -1,14 +1,24 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { DocumentHead } from '@/components/seo/DocumentHead';
 import { ScrollProgress } from '@/components/ui/ScrollProgress';
 import { HomePage } from '@/pages/HomePage';
-import { ProductsPage } from '@/pages/ProductsPage';
-import { ProductPage } from '@/pages/ProductPage';
-import { NewsPage } from '@/pages/NewsPage';
-import { ArticlePage } from '@/pages/ArticlePage';
+
+// Pages other than home are separate chunks, fetched when visited (the prerender waits for them).
+const ProductsPage = lazy(() =>
+  import('@/pages/ProductsPage').then((m) => ({ default: m.ProductsPage })),
+);
+const ProductPage = lazy(() =>
+  import('@/pages/ProductPage').then((m) => ({ default: m.ProductPage })),
+);
+const NewsPage = lazy(() =>
+  import('@/pages/NewsPage').then((m) => ({ default: m.NewsPage })),
+);
+const ArticlePage = lazy(() =>
+  import('@/pages/ArticlePage').then((m) => ({ default: m.ArticlePage })),
+);
 
 /** On navigation: go to the #section if there is one, otherwise to the top. */
 function ScrollManager() {
@@ -34,14 +44,16 @@ export function AppShell() {
       <ScrollManager />
       <ScrollProgress />
       <SiteHeader />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/products" element={<ProductsPage />} />
-        <Route path="/products/:slug" element={<ProductPage />} />
-        <Route path="/news" element={<NewsPage />} />
-        <Route path="/news/:slug" element={<ArticlePage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Suspense fallback={<main className="flex-1" />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/:slug" element={<ProductPage />} />
+          <Route path="/news" element={<NewsPage />} />
+          <Route path="/news/:slug" element={<ArticlePage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
       <SiteFooter />
     </div>
   );

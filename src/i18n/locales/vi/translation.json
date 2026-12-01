@@ -19,7 +19,7 @@
     "featured": "Nổi bật"
   },
   "hero": {
-    "subtitle": "UNIQ // MODERN LIVING",
+    "subtitle": "UNIQ · Modern living",
     "title1": "Chính xác trong",
     "title2": "công năng.",
     "title3": "Tinh tế trong",
@@ -137,7 +137,13 @@
     "legal": "Pháp lý",
     "privacy": "Chính sách bảo mật",
     "terms": "Điều khoản dịch vụ",
-    "copyright": "© 2026 UNIQ. Tất cả các quyền được bảo lưu."
+    "copyright": "© 2026 UNIQ. Tất cả các quyền được bảo lưu.",
+    "zalo": "Chat Zalo OA",
+    "storeHanoi": "Hà Nội",
+    "storeHcm": "TP. Hồ Chí Minh",
+    "follow": "Theo dõi UNIQ",
+    "hours": "Hỗ trợ qua Zalo OA 8:00–17:00",
+    "store": "Cửa hàng {{city}}"
   },
   "ecosystemSection": {
     "title1": "Hệ sinh thái cho ",
@@ -200,6 +206,8 @@
       "none": "Sản phẩm không có mạch điện, không thuộc diện bảo hành điện tử"
     },
     "source": "Thông số theo trang sản phẩm chính thức trên SIMI.vn.",
-    "notFound": "Không tìm thấy trang"
+    "notFound": "Không tìm thấy trang",
+    "replacedBy": "Mẫu này đã được thay bằng {{model}} trên SIMI.vn.",
+    "seeSuccessor": "Xem {{model}}"
   }
 }

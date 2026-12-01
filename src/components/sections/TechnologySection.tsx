@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Container } from '@/components/ui/Container';
 import { technologyData } from '@/data';
 import { IMAGES } from '@/constants/images';
+import { img } from '@/lib/img';
 
 export function TechnologySection() {
   const { t } = useTranslation();
@@ -80,7 +81,9 @@ export function TechnologySection() {
           className="relative w-full h-[70%] flex justify-end items-center"
         >
           <img
-            src={IMAGES.motor}
+            {...img(IMAGES.motor, '(min-width: 1024px) 50vw, 100vw')}
+            loading="lazy"
+            decoding="async"
             alt="Core Technology"
             className="w-full h-full object-contain object-right opacity-90"
           />
@@ -92,21 +95,15 @@ export function TechnologySection() {
 
       <Container className="relative z-10 grid lg:grid-cols-2 gap-16 items-center w-full">
         <div ref={textRef} className="max-w-xl">
-          <h2 className="text-3xl md:text-5xl font-display font-bold mb-12 leading-tight pr-4">
-            {t('techSection.title')}
-          </h2>
+          <h2 className="type-display mb-12 pr-4">{t('techSection.title')}</h2>
           <div className="grid gap-8">
             {technologyData.map((item, index) => (
               <div
                 key={item.id}
                 className="flex items-start gap-6 border-t border-white/20 pt-6"
               >
-                <span className="font-mono text-brand-red text-lg opacity-90 mt-1">
-                  0{index + 1}
-                </span>
-                <h3 className="text-xl md:text-2xl font-medium text-pure-white shadow-sm">
-                  {t(item.title)}
-                </h3>
+                <span className="type-index pt-2">0{index + 1}</span>
+                <h3 className="type-item text-pure-white">{t(item.title)}</h3>
               </div>
             ))}
           </div>
